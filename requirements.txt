@@ -1,0 +1,3 @@
+# Runtime dependencies; use pip install -e '.[dev]' for tests and package installation.
+numpy>=1.24,<3
+torch>=2.2,<3
