@@ -1,35 +1,156 @@
-# Related work and novelty boundaries
+# Related work and exploration guide
 
-[Documentation map](../README.md)
+[Documentation map](../README.md) · [Core task and literature appendix](../../spec.md#appendix-a-core-task-and-reading-roadmap)
 
-Primary-source reconnaissance checked on 2026-12-11. This targeted map records
-mechanisms and reading depth. The
-read-depth column separates sections inspected from abstract/metadata checks.
-Before coding a named method, read its full algorithm, conventions, and any
-relevant official implementation. Use exact version identifiers in run records.
+Primary sources checked on **2026-12-11**. Start with the six papers below.
+The later catalog supports a deeper search when a direction is selected.
 
-## Closest mechanisms
+## Our core task
+
+**Inference-time conditional sampling with a frozen flow-matching model under
+multiple equality constraints.** We evaluate constraint residuals, fidelity to
+the declared conditional law, and computational cost together. The current
+mechanism question is how approximate family corrections influence later model
+queries and the final free-coordinate distribution.
+
+The next computational hypothesis is that structured family projections may help
+when a joint solve is expensive. The completed Gaussian studies provide controls
+for testing that hypothesis. [The project report](../PROJECT_REPORT.md) contains
+the results; [the specification](../../spec.md) defines the target and protocol.
+
+## Start with these six papers
+
+| Order | Paper | What to extract for our task |
+|---|---|---|
+| 1 | [ECI — Cheng et al., ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f9d7d6c695bc983fcfb5b70a5fbdfd2f-Abstract-Conference.html) | Endpoint correction, mixing iterations and source-refresh choices |
+| 2 | [PCFM — Utkarsh et al., NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/eacce1f7d11e2c3a7568468e0eff5d33-Abstract-Conference.html) | Shooting accuracy, relaxed correction and terminal projection costs |
+| 3 | [FLOWER — Pourya et al., ICLR 2026](https://openreview.net/pdf?id=QGd34p02mI) | Local conditioning, uncertainty and fresh-noise interpolation |
+| 4 | [MAFM — Chen et al., 2026 preprint](https://arxiv.org/abs/2611.16677v1) | Persistent anchors and separate tangent/normal dynamics |
+| 5 | [MintFlow — Park et al., 2026 preprint](https://arxiv.org/abs/2610.02260v1) | Sensitivity of final constraints to intermediate interventions |
+| 6 | [On the Guidance of Flow Matching — Feng et al., ICML 2025](https://proceedings.mlr.press/v267/feng25s.html) | Distributional targets and covariance-aware guidance |
+
+### 1. ECI: Gradient-Free Generation for Hard-Constrained Systems
+
+**Read:** [v2 §3.2–3.3, Algorithms 2–3, Appendix A](https://arxiv.org/html/2412.01786v2).
+ECI extrapolates an endpoint, applies a constraint correction, and interpolates
+back to the next query. Its sampling procedure includes within-time mixing and
+a source-resampling interval. Our M3 uses a single fixed-source correction per step.
+
+**Project follow-up:** separate mixing count and source-refresh frequency on the
+Gaussian oracle. Measure conditional variance, feasibility and actual model calls.
+This gives us a direct comparison with the update family that motivated M3.
+**Reading record:** inspected the algorithms and stochasticity section.
+
+### 2. PCFM: Physics-Constrained Flow Matching
+
+Full title: **Physics-Constrained Flow Matching: Sampling Generative Models with
+Hard Constraints**.
+
+**Read:** [v2 §3.3–3.4 and Algorithm 1](https://arxiv.org/html/2506.04171v2).
+PCFM combines endpoint shooting, a Jacobian correction, reverse interpolation,
+a relaxed correction objective and terminal handling.
+
+**Project follow-up:** compare the current endpoint-mean predictor with an actual
+shooting solve while keeping the constraint and reference fixed. Charge shooting
+NFE, relaxed optimization and final correction separately. This tests whether
+endpoint prediction accuracy changes the split-feedback effect.
+**Reading record:** inspected Algorithm 1 and the method subsections.
+
+### 3. FLOWER: A Flow-Matching Solver for Inverse Problems
+
+**Read:** [v2 §3, equations 10–20 and Appendix 8.1 Algorithm 1](https://arxiv.org/html/2509.26287v2).
+FLOWER combines an endpoint mean, local Gaussian observation conditioning,
+uncertainty sampling and refreshed-source interpolation. Our F0 uses its affine
+noiseless limit. [Official implementation](https://github.com/mehrsapo/Flower).
+
+**Project follow-up:** isolate uncertainty and source refresh in a small factorial
+ablation. Reuse the same projection backend and frozen velocity model. This would
+identify which stochastic choices account for the remaining variance differences.
+**Reading record:** inspected the method and sampling algorithm; the repository
+provides the published implementation and citation.
+
+### 4. MAFM: Manifold Attracting Flow Matching
+
+Full title: **Manifold Attracting Flow Matching: Physics-Constrained Sampling via
+Continuous Geometric Dynamics**.
+
+**Read:** [v1 §3, Algorithm 1, Appendices A.1 and A.4–A.5](https://arxiv.org/html/2611.16677v1).
+MAFM evolves a persistent endpoint anchor, retaining tangent candidate motion and
+controlling normal residual contraction. Optional input guidance uses a VJP.
+
+**Project follow-up:** derive the affine anchor recurrence beside our M3 recurrence.
+Examine how an approximate family solve affects anchor history and tangent motion.
+Charge anchor solves and optional VJPs. This is close to our observed feedback
+mechanism and a useful reference for a future persistent-state design.
+**Reading record:** inspected §3 and Algorithm 1; appendix locations identify the
+next detailed derivations to compare.
+
+### 5. MintFlow: Minimal Trajectory Intervention for Constrained Flow Matching
+
+**Read:** [v1 §3, Appendix B algorithm and Appendix D.3 evaluation](https://arxiv.org/html/2610.02260v1).
+MintFlow chooses an intermediate perturbation using terminal-flow sensitivity and
+selects the intervention time adaptively. Its image evaluation builds conditional
+references from pretrained-model samples.
+
+**Project follow-up:** compare intervention timing with our per-query corrections
+on an analytic Gaussian target. Record both the conditional-reference definition
+and adjoint/rollout costs. Use this paper when assessing a proposed rule that
+allocates correction effort by its effect on later predictions.
+**Reading record:** inspected §3.1–3.3 and D.3; Appendix B is the algorithm reading target.
+
+### 6. On the Guidance of Flow Matching
+
+**Read:** [v3 §3.1–3.4, especially covariance guidance and Proposition 3.4](https://arxiv.org/html/2502.02150v3).
+The paper develops guidance for energy-reweighted distributions and derives local
+covariance-aware approximations, including an endpoint-Jacobian relationship under
+an independent affine Gaussian path assumption.
+
+**Project follow-up:** use the Gaussian energy
+`J(x)=||Ax-b||²/(2 sigma²)` and compare each finite-sigma run with its analytic
+noisy posterior. This connects covariance information and tangent transport to a
+precise distributional target. [Official implementation](https://github.com/AI4Science-WestlakeU/flow_guidance).
+**Reading record:** inspected the framework/covariance sections and assumption statements.
+
+## Pick the next reading branch by question
+
+| Question | Sources to read together | Concrete output before implementation |
+|---|---|---|
+| Why does endpoint correction change variance? | ECI + FLOWER | Equations separating endpoint mean, mixing, uncertainty and source refresh |
+| How should correction account for future model response? | MAFM + MintFlow | A recurrence/sensitivity comparison with our measured normal-to-tangent feedback |
+| How can family projection become computationally useful? | PCFM + Fält/Giselsson below | A block-affine test with multiple principal angles and an efficient joint baseline |
+| What conditional law should guidance target? | Feng et al. + FLOWER + beta-Flow | Explicit equality/noisy observation target, reference construction and covariance assumptions |
+
+### Projection extension: optimal generalized alternating projections
+
+[Fält and Giselsson, **Optimal Convergence Rates for Generalized Alternating
+Projections**, arXiv:1703.10547v1 (2017)](https://arxiv.org/abs/1703.10547v1)
+studies relaxation parameters for two subspaces and online estimation of the
+Friedrichs angle. [Full text](https://arxiv.org/pdf/1703.10547).
+
+**Project follow-up:** use its rate analysis when moving from two scalar constraints
+to two multi-equation affine families. Compare relaxed/adaptive family solvers with
+our scalar-angle repair, residual stopping and a joint solver using cached
+factorizations or an appropriate iterative solve. Measure the final conditional
+law as well as projection convergence. **Reading record:** inspected the abstract
+and introduction; detailed parameter proofs and the adaptive algorithm are the
+next reading step.
+
+## Further sources
+
+The following source map records earlier reconnaissance. Prioritize a row when
+its mechanism matches the selected question.
 
 | Work / primary source | Relevant mechanism or overlap | Read depth / consequence |
 |---|---|---|
 | [Flow Matching for Generative Modeling, Lipman et al., 2210.02747](https://arxiv.org/abs/2210.02747) | Probability-path velocity regression and ODE sampling | Abstract/metadata checked; base probability-path formulation |
-| [Gradient-Free Generation for Hard-Constrained Systems (ECI), Cheng et al., 2412.01786v2, ICLR 2025](https://arxiv.org/abs/2412.01786v2) | Endpoint extrapolation, correction, interpolation | Abstract and paper introduction inspected; inspect mixing/source details before implementation |
-| [Physics-Constrained Flow Matching (PCFM), Utkarsh et al., 2506.04171v2](https://arxiv.org/html/2506.04171v2) | Shooting, constraint correction, OT-style reverse interpolation, relaxed correction, terminal handling | Method §3.3 inspected; our M3 uses a one-pass projected endpoint |
-| [Manifold Attracting Flow Matching (MAFM), Chen et al., 2611.16677v1](https://arxiv.org/html/2611.16677v1) | Persistent anchor, tangent/normal dynamics; sphere–plane and feasibility/support diagnostics | Method overview, target-measure appendix A.1, experiment protocol, limitations inspected; sphere benchmark and broad framing already overlap |
-| [MintFlow: Minimal Trajectory Intervention for Constrained Flow Matching, 2610.02260v1](https://arxiv.org/html/2610.02260v1) | Minimal intermediate intervention, adjoint correction, adaptive timing; conditional distribution metrics | Abstract, contents, conditional-reference protocol D.3 inspected; especially close to an adaptive-intervention/fidelity story |
-| [On the Guidance of Flow Matching, Feng et al., 2502.02150v3](https://arxiv.org/abs/2502.02150v3) | Guidance for energy-reweighted laws; covariance-aware local approximations | Abstract and covariance-guidance equations/appendix inspected; covariance-preconditioned guidance is established |
-| [Spanning Diffusion and Flow-based Posterior Sampling via Exact Gaussian Conditioning (beta-Flow), Deveney et al., 2610.13812v1](https://arxiv.org/html/2610.13812v1) | Gaussian/Kalman conditioning steps, trajectory correlation/prior choices | Abstract and method framing inspected; a local Gaussian conditioning step does not automatically establish exact global non-Gaussian conditioning |
-| [FLOWER: A Flow-Matching Solver for Inverse Problems, Pourya et al., 2509.26287v2](https://arxiv.org/html/2509.26287v2) | Endpoint mean, local Gaussian measurement refinement/uncertainty, fresh-noise time progression | Method §3/equations 10–20 and known-posterior mixture protocol inspected; F0 uses the affine noiseless limit documented in the first-check protocol |
-| [HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization, Li et al., 2511.08425v3](https://arxiv.org/html/2511.08425v3) | Terminal constraint enforcement through trajectory optimization | Abstract/introduction and problem formulation inspected; deferred trajectory-optimization comparator |
+| [Spanning Diffusion and Flow-based Posterior Sampling via Exact Gaussian Conditioning (beta-Flow), Deveney et al., 2610.13812v1](https://arxiv.org/html/2610.13812v1) | Gaussian/Kalman conditioning steps, trajectory correlation/prior choices | Abstract and method framing inspected; inspect the trajectory-prior and covariance assumptions |
+| [HardFlow: Hard-Constrained Sampling for Flow-Matching Models via Trajectory Optimization, Li et al., 2511.08425v3](https://arxiv.org/html/2511.08425v3) | Terminal constraint enforcement through trajectory optimization | Inspected v3 surrogate formulation and Algorithm 1; trajectory-optimization comparator |
 | [D-Flow SGLD, Parikh et al., 2602.21469v1](https://arxiv.org/html/2602.21469v1) | Posterior inference over source noise while keeping transport frozen | Abstract and source-space framing inspected; deferred MCMC comparator, with explicit likelihood/noise and mixing costs required |
-| [D-Flow: Differentiating through Flows for Controlled Generation, 2402.14017v2](https://arxiv.org/abs/2402.14017v2) | Differentiation through a flow for controlled generation | Metadata checked; inspect full algorithm before claiming trajectory optimization is new |
+| [D-Flow: Differentiating through Flows for Controlled Generation, 2402.14017v2](https://arxiv.org/abs/2402.14017v2) | Differentiation through a flow for controlled generation | Metadata checked; full algorithm is the next reading step |
 | [PnP-Flow, Martin et al., 2410.02423v3](https://arxiv.org/abs/2410.02423v3) | Plug-and-play restoration with a frozen flow prior | Metadata checked; inspect full algorithm before implementing this nearby baseline |
 | [Constrained Flow Matching via Lagrangian Dual Flows, Kurtz and Davydov, 2607.04513v2](https://arxiv.org/abs/2607.04513v2) | Dual-flow approach to constraint enforcement | Metadata checked; read full method before proposing a multiplier/dual-update mechanism |
 | [Chance-constrained Flow Matching for High-Fidelity Constraint-aware Generation, Liang et al., 2509.25157v2](https://arxiv.org/abs/2509.25157v2) | Chance-constrained generation | Metadata checked; read full method and distinguish chance constraints from exact conditioning |
 | [DiffusionPDE, Huang et al., 2406.17763](https://arxiv.org/abs/2406.17763) | Generative PDE inference under partial observations | Abstract/metadata checked; guidance context |
-
-The arXiv identifiers record the versions inspected. Conference/preprint status should be checked again
-before preparing a final bibliography; cite the arXiv version when uncertain.
 
 ## Classical conditioning and projection controls
 
@@ -74,15 +195,6 @@ For each candidate record an explicit equation-level comparison: what informatio
 is used, where the state is changed, how uncertainty/mode mass is represented,
 what is proved, and actual cost. Keep an overlap table and a counterexample or
 benchmark that distinguishes it. Record the sources and mechanism-level differences found in that search.
-
-## Minimal first-check selection
-
-The main rows are M0, M1, M3-base and F0 FLOWER-noiseless-affine. R0/R1 provide
-analytic correctness controls and M3-unsteered is a targeted diagnostic. M5 is
-only for the second, two-family check. The table supplies context for selecting further comparisons. See [PILOT](../archive/PILOT.md).
-
-FLOWER includes a known-posterior Gaussian-mixture protocol. Compare any future
-mixture experiment at the level of update equations, target weights and information access.
 
 ## Follow-up read: classical acceleration of two-plane splitting
 

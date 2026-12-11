@@ -314,3 +314,23 @@ archived. References and the provenance documentation path follow the new layout
 State method definitions and observed results directly. Remove repeated defensive
 comparisons and consolidate measured limitations in each report's scope section.
 This edit reorganizes documentation and preserves the recorded experiment data.
+
+
+## 2026-12-11: clarify the core task and add the exploration reading roadmap
+
+The user requested a clearer core task and related papers for continued exploration.
+Specification §1.1 now states inference-time conditional sampling with a frozen FM,
+multiple equality families, and separate feasibility/fidelity/cost criteria. §1.2
+records the completed Gaussian studies and the proposed exploration candidates.
+Appendix A supplies a six-paper reading sequence and artifacts for experiment
+proposals. The related-work guide supplies algorithm locations and concrete
+connections to the M3/M5/F0 evidence.
+
+Verified primary sources for ECI, PCFM, FLOWER, MAFM, MintFlow and guidance theory;
+conference entries identify ECI (ICLR 2025), PCFM (NeurIPS 2025), FLOWER (ICLR 2026)
+and Feng et al. (ICML 2025). MAFM and MintFlow use the inspected 2026 arXiv versions.
+Added Fält/Giselsson's generalized alternating-projection rate/angle-estimation
+paper as a source for larger affine families. The reading record distinguishes
+inspected algorithm sections from follow-up derivations. This documentation task
+selects reading and proposal preparation; experimental selection remains in the
+bounded-protocol workflow.

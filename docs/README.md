@@ -11,7 +11,7 @@ results, conclusions and possible next steps in one place.
 | Reproduce a result | [Running guide](development/RUNNING.md) → the study's `commands.md` |
 | Understand the mathematics | [Specification](../spec.md) → [reference mathematics](research/REFERENCE_MATH.md) → [repair derivation](experiments/split-repair/analysis.md) |
 | Extend the implementation | [Handoff](development/HANDOFF.md) → [implementation guide](development/IMPLEMENTATION.md) → [decisions](development/DECISIONS.md) |
-| Explore a research direction | [Report's future steps](PROJECT_REPORT.md#4-what-are-possible-future-steps) → [related work](research/RELATED_WORK.md) → [candidate ideas](research/IDEAS.md) |
+| Explore a research direction | [Core task and reading roadmap](../spec.md#appendix-a-core-task-and-reading-roadmap) → [six-paper reading guide](research/RELATED_WORK.md#start-with-these-six-papers) → [candidate ideas](research/IDEAS.md) |
 | Trace earlier project choices | [Archive index](archive/README.md) |
 
 ## Directory hierarchy

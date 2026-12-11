@@ -1,33 +1,47 @@
 # Constraint Geometry and Conditional Sampling for Frozen Flow Matching
 
 Revised research contract, 2026-12-11. Initial Gaussian oracle/learned experiments
-and tests are complete. See README and docs/archive/REPORT.md for evidence and limits.
+and tests are complete. See the [project report](docs/PROJECT_REPORT.md) for the
+results and [Appendix A](#appendix-a-core-task-and-reading-roadmap) for the reading roadmap.
 The selected deliverable is a controlled course-project study. Novel method
 selection remains open. This project is independent of the archived discrete
 experiments and the [original continuous draft](docs/archive/history/continuous-draft.md).
 
 ## 1. Goal and contribution boundary
 
-### 1.1 Main question
+### 1.1 Core task
 
-When equalities are supplied only at inference time, which frozen-FM steering
-procedures produce feasible samples with the correct constraint-conditioned law? How do data correlation, target rarity, constraint-family angle,
-and finite inference budgets affect the difference?
+**Sample the declared constraint-conditioned distribution using a frozen
+flow-matching model and inference-time equality constraints, while measuring
+feasibility, conditional fidelity and computational cost.**
 
-The poster's central statement is **feasibility does not imply correct conditional
-sampling**. Explain mechanisms using exact references before introducing a new
-method. A negative result for alternating correction is useful evidence.
+The inputs are a pretrained velocity field `v_theta(x,t)`, source samples and
+constraint families `C_1(x)=0,...,C_m(x)=0`. The output is a population of samples
+from their intersection with the appropriate conditional probabilities. Section 2
+fixes the conditional measure used for evaluation.
+
+Our mechanism question is how approximate per-family corrections affect later
+model queries and the final tangent distribution. Our computational question is
+when structured family operations can reduce cost at matched residual and
+conditional-fidelity accuracy. Larger block-affine constraints are the proposed
+next testbed for that question.
+
+Use analytic conditionals and unconditional FM oracles to isolate these effects,
+then compare with one frozen learned model per setting/seed. The completed 2D,
+4D and repair studies are summarized in the project report. Appendix A connects
+the next exploration questions to primary papers and concrete reading tasks.
 
 ### 1.2 Selected scope
 
-The first check is one 2D Gaussian family with an affine equality. A 4D angle
-study and small Gaussian mixture are follow-ups after its controls pass. Use analytic references and an analytic unconditional FM oracle
-before training a velocity model. Sphere–plane is an optional support illustration.
-Nonlinear constraints, persistent anchors, fields, and PDEs are deferred.
+Completed experiments use a 2D Gaussian with one affine equality and a 4D
+Gaussian with two affine constraint families, followed by a two-hyperplane repair
+study. These establish conditional-reference, angle and sampler controls on CPU.
 
-Alternating projection is a mechanism ablation. Evaluate feasibility, conditional
-fidelity, convergence and cost against the selected controls. Candidate ideas in
-[IDEAS](docs/research/IDEAS.md) require separate selection.
+Exploration candidates include larger block-affine systems, additional training
+seeds and a small Gaussian mixture. Select a bounded protocol before implementation
+and record it in [DECISIONS](docs/development/DECISIONS.md). Candidate ideas and
+paper-reading questions are collected in [IDEAS](docs/research/IDEAS.md) and
+[RELATED_WORK](docs/research/RELATED_WORK.md).
 
 ### 1.3 Motivating example and required strong control
 
@@ -369,3 +383,61 @@ reports, index-selected plots, and exact commands in `docs/experiments/`; update
 REPORT and README. Distinguish analytic predictions, tests, pilots, and confirmed
 findings. The poster should contain the motivating counterexample, a controlled
 method comparison, geometry/cost curves, and oracle-versus-learned diagnosis.
+
+
+## Appendix A. Core task and reading roadmap
+
+### A.1 Working formulation
+
+```text
+Given: frozen v_theta, source law, constraint families C_j and a defined target nu_C.
+Choose: when to query the model, how to correct, and how to propagate uncertainty.
+Measure: residual/support consistency, conditional law, and total computation.
+```
+
+A useful computational extension must preserve the target and its stochastic free
+directions while improving measured cost against a competent joint solver. Charge
+family projections, model queries, derivative products, setup/factorization,
+reference construction and final corrections. Section 6 defines the fidelity and
+failure reporting contract.
+
+### A.2 Primary papers to read first
+
+Sources checked on 2026-12-11. Follow the linked method versions for the equations;
+the [related-work guide](docs/research/RELATED_WORK.md#start-with-these-six-papers)
+contains reading locations and proposed follow-ups.
+
+| Reading order | Source | How it helps our task |
+|---|---|---|
+| 1 | [ECI, Cheng et al., ICLR 2025; v2](https://arxiv.org/html/2412.01786v2) | Endpoint correction, within-time mixing and source-resampling choices |
+| 2 | [PCFM, Utkarsh et al., NeurIPS 2025; v2](https://arxiv.org/html/2506.04171v2) | Shooting, relaxed correction and terminal solver budgets |
+| 3 | [FLOWER, Pourya et al., ICLR 2026; v2](https://arxiv.org/html/2509.26287v2) | Local observation conditioning, uncertainty and source refresh |
+| 4 | [MAFM, Chen et al., 2026 preprint; v1](https://arxiv.org/html/2611.16677v1) | Persistent anchors and tangent/normal correction dynamics |
+| 5 | [MintFlow, Park et al., 2026 preprint; v1](https://arxiv.org/html/2610.02260v1) | Terminal-flow sensitivity and adaptive intervention timing |
+| 6 | [On the Guidance of Flow Matching, Feng et al., ICML 2025; v3](https://arxiv.org/html/2502.02150v3) | Energy-reweighted targets and covariance-aware guidance |
+
+For the proposed larger affine study, also read
+[Fält and Giselsson, Optimal Convergence Rates for Generalized Alternating
+Projections (2017)](https://arxiv.org/abs/1703.10547v1). It supplies a geometric
+reference for relaxation and adaptive angle estimation with two subspaces.
+
+### A.3 Turn the reading into an experiment proposal
+
+Choose one question and prepare the corresponding artifact:
+
+| Question | Reading pair | Artifact |
+|---|---|---|
+| Which stochastic choices restore conditional variance? | ECI + FLOWER | A factorial ablation separating mixing, uncertainty and source refresh |
+| How should correction account for future tangent motion? | MAFM + MintFlow | An affine recurrence and sensitivity comparison with our feedback diagnostic |
+| Can family structure reduce inference cost? | PCFM + generalized alternating projections | A block-affine benchmark with an efficient joint baseline and full cost accounting |
+| How should a local correction use covariance? | Guidance theory + FLOWER | A Gaussian noisy-posterior control with a stated observation-noise level |
+
+For each proposal, record the exact update, paper/version/section, conditional
+target, information access, uncertainty law, numerical solver and costs. State
+what observations would support or reject the computational/mechanistic hypothesis.
+Choose validation settings and freeze fresh confirmation settings before evaluation.
+
+A teammate's reading note should include a short equation-level comparison with
+the current M3/M5/F0 code, one predicted behavior on our Gaussian controls, and
+one bounded next experiment. Keep the proposal and its eventual selection in
+[DECISIONS](docs/development/DECISIONS.md).
