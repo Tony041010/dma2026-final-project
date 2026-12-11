@@ -3,22 +3,21 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "constraint-block-repair"
+name = "continuous-constraints"
 version = "0.1.0"
-description = "Masked discrete flow matching and count-preserving layout repair"
+description = "CPU controls for conditional sampling with frozen flow matching"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3"]
+dependencies = ["numpy>=1.24", "matplotlib>=3.6"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
-plots = ["matplotlib>=3.6,<4"]
+learned = ["torch>=2.2"]
 
 [project.scripts]
-block-repair = "block_repair.cli:main"
+continuous-constraints = "continuous_constraints.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["test"]
-pythonpath = ["src"]
+addopts = "-ra"

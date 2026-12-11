@@ -1,0 +1,16 @@
+samples = 2000
+references = 10000
+steps = 64
+batch = 128
+threads = 1
+seed = 20261511
+dtype = 'float64'
+device = 'cpu'
+rhos = [0.0, 0.9]
+target = [2.0, 2.0]
+angles = [90.0, 45.0, 15.0, 5.0]
+sweeps = [1, 2, 4, 8]
+refinement_steps = [128]
+bootstrap = 64
+tolerance = 1e-10
+trace_count = 8

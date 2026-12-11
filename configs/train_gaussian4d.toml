@@ -1,0 +1,13 @@
+dimension = 4
+rho = 0.9
+width = 64
+depth = 2
+batch = 128
+updates = 10000
+learning_rate = 0.001
+validation = 4096
+validate_every = 200
+seed = 20261420
+dtype = 'float32'
+device = 'cpu'
+threads = 1

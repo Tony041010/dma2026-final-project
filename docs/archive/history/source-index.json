@@ -1,0 +1,30 @@
+{
+  "note": "Paths relative to the historical enclosing discrete project, not runtime dependencies. Only the continuous draft is copied verbatim.",
+  "sources": [
+    {
+      "archive_path": "Spec Constraint Geometry and Steering for Frozen Flow Matching Models.md",
+      "sha256": "a56545f24c89ec8f3dc6c0c7d288ac0575b0c8591e90f8d481b9e66ceb5ed27e",
+      "copied_as": "continuous-draft.md"
+    },
+    {
+      "archive_path": "spec.md",
+      "sha256": "fbf9800a082c9823e6ef5847343f216e60071f2016239ffe410bd81722b8543f",
+      "copied_as": null
+    },
+    {
+      "archive_path": "docs/REPORT.md",
+      "sha256": "e3a9a74dddedb54707398c5d33b20eb143d794ca5ec52eb06f7d8d964be7932f",
+      "copied_as": null
+    },
+    {
+      "archive_path": "docs/cave-pilot.md",
+      "sha256": "fb14c12b7315c08a7be7ea542943425c95ca5ffe80b48f7a24fe9df19a7e7009",
+      "copied_as": null
+    },
+    {
+      "archive_path": "docs/experiments/constraint-screen16/constraint-screen16.json",
+      "sha256": "193e05ebf27b6bb37d837b5fe1bb691f0462255d1bf4e093c866e7c2265503b6",
+      "copied_as": null
+    }
+  ]
+}

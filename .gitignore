@@ -1,24 +1,8 @@
-# Machine-local environments and generated experiment artifacts
-/.venv/
-/local/
-
-# Original proposal retained locally
-/Constrained Discrete Flow Matching Project Spec.md
-
-# Python build and test output
+local/
+.venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 *.egg-info/
-/.pytest_cache/
-/.ruff_cache/
-/.mypy_cache/
-/.coverage
-/htmlcov/
-/build/
-/dist/
-
-# Local secrets and editor metadata
-.env
-.env.*
-!.env.example
-.DS_Store
+build/
+dist/

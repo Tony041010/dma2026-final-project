@@ -1,0 +1,4 @@
+{
+  "scope": "validation reference setup metadata only",
+  "correction": "angle_constraints constructs four Affine instances; count four SVDs and four setup solves instead of one canonical SVD/solve. Three additional setups were performed. Confirmation already records all four. No samples, sampler costs, metrics or checkpoints changed."
+}

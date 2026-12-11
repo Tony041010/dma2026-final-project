@@ -1,0 +1,6 @@
+{
+  "oracle": "local/runs/20261211T114907470172Z-angles-oracle-87331e6b",
+  "learned": "local/runs/20261211T115058827620Z-angles-learned-b37f3a8d",
+  "training": "local/runs/20261211T114827936681Z-train-a93d152d",
+  "screen": "local/runs/20261211T114402790652Z-angles-oracle-5cfa0722"
+}

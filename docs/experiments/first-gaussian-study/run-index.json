@@ -1,0 +1,17 @@
+{
+  "oracle": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/oracle_confirmation/20261211T093725091839Z-pilot-24028571",
+  "learned": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/learned_confirmation/20261211T093732436236Z-learned-cd706744",
+  "training": "local/runs/20261211T093341108754Z-train-6d272e62",
+  "checkpoint_sha256": "df8826270291771b842bca65356cfaee48e395882ef036ab42eb3356f14c8689",
+  "checkpoint": "local/runs/20261211T093341108754Z-train-6d272e62/checkpoint.pt",
+  "oracle_pilot": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/oracle_pilot/20261211T093639481044Z-pilot-84a3efdb",
+  "oracle_pilot_pipeline_seconds": 4.799185087000296,
+  "learned_pilot": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/learned_pilot/20261211T093719763580Z-learned-d0dea634",
+  "learned_pilot_pipeline_seconds": 38.242248331000155,
+  "oracle_confirmation": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/oracle_confirmation/20261211T093725091839Z-pilot-24028571",
+  "oracle_confirmation_pipeline_seconds": 7.324377672999617,
+  "learned_confirmation": "local/runs/20261211T093639474567Z-paired-study-dd9867e7/learned_confirmation/20261211T093732436236Z-learned-cd706744",
+  "learned_confirmation_pipeline_seconds": 8.037561814000583,
+  "original_oracle_pilot": "local/runs/20261211T092738636725Z-pilot-d78fe3ad",
+  "training_pilot": "local/runs/20261211T093157691513Z-train-3582cc3a"
+}

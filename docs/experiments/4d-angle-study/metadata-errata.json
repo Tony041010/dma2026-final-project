@@ -1,0 +1,5 @@
+{
+  "scope": "config.json seed_rule text only; no array, metric, interval, cost or checkpoint change",
+  "correction": "Bootstrap uses default_rng(seed+6) directly and common source-index resamplings across cases, not the rho-token SeedSequence. Reference/control/floor/eta/epsilon streams follow the saved rho-token rule. The earlier screen uses its recorded rho-list index rule for those roles and has bootstrap disabled.",
+  "validation": "Exact source/reference hashes match across paired confirmation. Saved F0 stream seeds match; bootstrap pairing remains correct. Future code emits the corrected wording."
+}

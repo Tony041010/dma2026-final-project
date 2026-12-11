@@ -1,0 +1,14 @@
+samples = 512
+references = 2000
+steps = 32
+batch = 128
+threads = 1
+seed = 20261211
+dtype = "float64"
+device = "cpu"
+rhos = [0.9]
+targets = [0.0, 2.0]
+refinement_steps = [64, 128]
+bootstrap = 128
+tolerance = 1e-10
+trace_count = 8
