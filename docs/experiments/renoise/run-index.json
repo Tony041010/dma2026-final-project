@@ -1,0 +1,117 @@
+{
+  "validation": {
+    "path": "local/runs/20261214T122521619469Z-renoise-ed464f3d",
+    "config": {
+      "samples": 128,
+      "references": 1000,
+      "steps": 32,
+      "batch": 128,
+      "threads": 1,
+      "seed": 20261701,
+      "dtype": "float64",
+      "device": "cpu",
+      "rhos": [
+        0.0,
+        0.5,
+        0.9
+      ],
+      "target": [
+        1.0,
+        -1.0
+      ],
+      "angles": [
+        45.0,
+        5.0
+      ],
+      "sweeps": [
+        8
+      ],
+      "refinement_steps": [],
+      "bootstrap": 0,
+      "tolerance": 1e-10,
+      "trace_count": 8,
+      "checkpoint": null,
+      "study": "endpoint noise x source refresh x projector",
+      "secondary": "at 64 steps rho=.9 angle=5, also 32x1 and 32x2 for fresh and both",
+      "intervals": "refresh on minus off, 5 degrees, rho=.9, main grid only",
+      "candidate": "two sweeps then z1+(z2-z1)/sin^2(theta) for two affine hyperplanes",
+      "F0_variants": "project d+nu eta then interpolate with fresh epsilon",
+      "conditional_target": "true Gaussian conditional on canonical x1,x2; Euclidean supplied-residual tube -> zero width",
+      "streams": "source=seed; ref/R0/floor/eta/epsilon=SeedSequence([seed+1..5,round((rho+1)*1e8)]); bootstrap=seed+6 directly; no old held-out pools",
+      "timing": "sequential, traces included, metrics/reference/post/setup excluded; learned adapter warmed once",
+      "fidelity": "16-direction tangent sliced W1 and sliced energy; full covariance; all finite attempts, no feasibility filtering"
+    }
+  },
+  "confirmation": {
+    "path": "local/runs/20261214T122619326980Z-renoise-57021d5a",
+    "config": {
+      "samples": 2000,
+      "references": 10000,
+      "steps": 64,
+      "batch": 128,
+      "threads": 1,
+      "seed": 20261711,
+      "dtype": "float64",
+      "device": "cpu",
+      "rhos": [
+        0.0,
+        0.9
+      ],
+      "target": [
+        2.0,
+        2.0
+      ],
+      "angles": [
+        90.0,
+        45.0,
+        15.0,
+        5.0
+      ],
+      "sweeps": [
+        8
+      ],
+      "refinement_steps": [],
+      "bootstrap": 256,
+      "tolerance": 1e-10,
+      "trace_count": 8,
+      "checkpoint": {
+        "sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+        "path": "local/runs/20261214T122411931830Z-train-e1aa73ee/checkpoint.pt",
+        "training_config": {
+          "rho": 0.9,
+          "dimension": 4,
+          "width": 64,
+          "depth": 2,
+          "batch": 128,
+          "updates": 10000,
+          "learning_rate": 0.001,
+          "validation": 4096,
+          "validate_every": 200,
+          "seed": 20261420,
+          "dtype": "float32",
+          "device": "cpu",
+          "threads": 1
+        },
+        "architecture": {
+          "dimension": 4,
+          "width": 64,
+          "depth": 2
+        },
+        "dtype": "float32",
+        "selected_update": 9800,
+        "torch": "2.10.0+cu128",
+        "torch_threads": 1,
+        "torch_interop_threads": 14
+      },
+      "study": "endpoint noise x source refresh x projector",
+      "secondary": "at 64 steps rho=.9 angle=5, also 32x1 and 32x2 for fresh and both",
+      "intervals": "refresh on minus off, 5 degrees, rho=.9, main grid only",
+      "candidate": "two sweeps then z1+(z2-z1)/sin^2(theta) for two affine hyperplanes",
+      "F0_variants": "project d+nu eta then interpolate with fresh epsilon",
+      "conditional_target": "true Gaussian conditional on canonical x1,x2; Euclidean supplied-residual tube -> zero width",
+      "streams": "source=seed; ref/R0/floor/eta/epsilon=SeedSequence([seed+1..5,round((rho+1)*1e8)]); bootstrap=seed+6 directly; no old held-out pools",
+      "timing": "sequential, traces included, metrics/reference/post/setup excluded; learned adapter warmed once",
+      "fidelity": "16-direction tangent sliced W1 and sliced energy; full covariance; all finite attempts, no feasibility filtering"
+    }
+  }
+}

@@ -222,6 +222,40 @@ formula applies to two hyperplanes and amplifies roundoff at tiny angles. See th
 [results and figures](../experiments/split-repair/README.md), and
 [verified commands](../experiments/split-repair/commands.md).
 
+## Run the 4D source refresh study
+
+The [verified commands](../experiments/renoise/commands.md) use the repair
+runner with `--renoise`, independent validation and confirmation configs, and
+the same frozen 4D checkpoint. The export command checks source and reference
+hashes and writes the CSV, control summaries, run index and sample figure.
+
+## Run the 5° angle scan
+
+Follow the [verified study commands](../experiments/angle-budget/commands.md) for
+the sweep grid, independent boundary checks and report export.
+
+## Run the fixed-budget scheduling study
+
+Use the [sequential commands](../experiments/sweep-schedule/commands.md)
+for the main comparison, independent follow-up and saved-sample audit.
+
+## Measure perturbation sensitivity and allocate sweeps
+
+Use the [verified commands](../experiments/sensitivity/commands.md) for
+the validation probes, fresh paired comparisons and figure export.
+
+## Run CIFAR-10 reconstruction
+
+The [CIFAR-10 commands](../experiments/cifar-ppr/commands.md) cover the binary
+dataset, CPU CNN training, calibration, PPR comparisons and figure export.
+Use the explicit validation directory when running the held-out comparison.
+
+## Compare CIFAR-10 experiments C and D
+
+Use the [C/D commands](../experiments/cifar-cd/commands.md) with the same
+frozen CNN. Separate calibration and held-out runs precede the QR audit
+and figure export.
+
 ## Read the outputs
 
 Each new run contains:

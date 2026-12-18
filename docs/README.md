@@ -24,6 +24,12 @@ docs/
     first-gaussian-study/   2D feasibility and conditional-fidelity study
     4d-angle-study/         Fixed-intersection angle experiment
     split-repair/           Failure analysis and geometric repair
+    renoise/                Source refresh, endpoint uncertainty and repeated correction
+    angle-budget/           Angular scan and minimum sweep counts
+    sweep-schedule/         Fixed total budget and sensitivity by sampling step
+    sensitivity/            Paired perturbation curves and sweep allocation
+    cifar-ppr/              CIFAR-10 reconstruction with two RGB observations
+    cifar-cd/               Shifted averages and blur with known pixels
   research/                 Mathematical and literature references
   development/              Installation, implementation, handoff and decisions
   archive/                  Earlier protocols, plans and historical records

@@ -1,0 +1,2772 @@
+[
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 45.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "02f1eed473b964b0eeb2f6a30da5238243c7641841d10ec109d47f466d112ea9",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 4.440892098500626e-16,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 4.440892098500626e-16,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 4.440892098500626e-16,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 4.440892098500626e-16,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.0900030932459102,
+        0.01595706766619177
+      ],
+      "free_covariance": [
+        [
+          0.9426795677149004,
+          -0.04783942509461488
+        ],
+        [
+          -0.04783942509461488,
+          1.1476596632236924
+        ]
+      ],
+      "free_mean_error_norm": 0.09140669998602635,
+      "free_covariance_error_fro": 0.17223887275366,
+      "free_sliced_w1": 0.10951971190410487,
+      "free_sliced_energy": 0.007924838679692695,
+      "free_moment_w2": 0.12394044532996533,
+      "ambient_sliced_w1": 0.07656186139029741
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.04061980434425694,
+          0.015871939397309118
+        ],
+        "free_covariance": [
+          [
+            0.7752870266077541,
+            0.1364652041321128
+          ],
+          [
+            0.1364652041321128,
+            1.0201030702789626
+          ]
+        ],
+        "free_mean_error_norm": 0.04361062903923272,
+        "free_covariance_error_fro": 0.2968931756087761,
+        "free_sliced_w1": 0.09911807034101111,
+        "free_sliced_energy": 0.005669419104087539,
+        "free_moment_w2": 0.1656516179647418,
+        "ambient_sliced_w1": 0.06462812739976397
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.842344158007879e-17,
+        "canonical_distance_mean": 4.842344158007879e-17,
+        "canonical_distance_max": 3.1401849173675503e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 4.549997412181858e-17,
+        "supplied_residual_max": 2.482534153247273e-16,
+        "free_mean": [
+          0.040250435159302204,
+          -0.03814468246367343
+        ],
+        "free_covariance": [
+          [
+            1.0845721930631649,
+            0.031045507743374164
+          ],
+          [
+            0.031045507743374164,
+            0.9935352935507178
+          ]
+        ],
+        "free_mean_error_norm": 0.05545371340828012,
+        "free_covariance_error_fro": 0.0955086141197559,
+        "free_sliced_w1": 0.09620555309637904,
+        "free_sliced_energy": 0.005371672275333347,
+        "free_moment_w2": 0.07250893144131944,
+        "ambient_sliced_w1": 0.061650861040439674
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005945520001660043,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 5.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "02f1eed473b964b0eeb2f6a30da5238243c7641841d10ec109d47f466d112ea9",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 3.419486915845482e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 3.241851231905457e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 3.9190872769268026e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 2.4868995751603507e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.0900030932459102,
+        0.01595706766619177
+      ],
+      "free_covariance": [
+        [
+          0.9426795677149004,
+          -0.04783942509461488
+        ],
+        [
+          -0.04783942509461488,
+          1.1476596632236924
+        ]
+      ],
+      "free_mean_error_norm": 0.09140669998602635,
+      "free_covariance_error_fro": 0.17223887275366,
+      "free_sliced_w1": 0.10951971190410487,
+      "free_sliced_energy": 0.007924838679692695,
+      "free_moment_w2": 0.12394044532996533,
+      "ambient_sliced_w1": 0.07656186139029741
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.04061980434425694,
+          0.015871939397309118
+        ],
+        "free_covariance": [
+          [
+            0.7752870266077541,
+            0.1364652041321128
+          ],
+          [
+            0.1364652041321128,
+            1.0201030702789626
+          ]
+        ],
+        "free_mean_error_norm": 0.04361062903923272,
+        "free_covariance_error_fro": 0.2968931756087761,
+        "free_sliced_w1": 0.09911807034101111,
+        "free_sliced_energy": 0.005669419104087539,
+        "free_moment_w2": 0.1656516179647418,
+        "ambient_sliced_w1": 0.06462812739976397
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.842344158007879e-17,
+        "canonical_distance_mean": 4.842344158007879e-17,
+        "canonical_distance_max": 3.1401849173675503e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 3.311913780036088e-17,
+        "supplied_residual_max": 3.1401849173675503e-16,
+        "free_mean": [
+          0.040250435159302204,
+          -0.03814468246367343
+        ],
+        "free_covariance": [
+          [
+            1.0845721930631649,
+            0.031045507743374164
+          ],
+          [
+            0.031045507743374164,
+            0.9935352935507178
+          ]
+        ],
+        "free_mean_error_norm": 0.05545371340828012,
+        "free_covariance_error_fro": 0.0955086141197559,
+        "free_sliced_w1": 0.09620555309637904,
+        "free_sliced_energy": 0.005371672275333347,
+        "free_moment_w2": 0.07250893144131944,
+        "ambient_sliced_w1": 0.061650861040439674
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0006178349999572674,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.5,
+    "angle": 45.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "895539d2a9b53155ce3c1447568f7f81aab74de1d92653941fc188b31ef42db0",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 8.881784197001252e-16,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.3322676295501878e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 8.881784197001252e-16,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 6.661338147750939e-16,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        0.5023426610818539,
+        -0.6536901195808053
+      ],
+      "free_covariance": [
+        [
+          0.8439999120065681,
+          -0.06879700908396934
+        ],
+        [
+          -0.06879700908396934,
+          0.9448648725186238
+        ]
+      ],
+      "free_mean_error_norm": 0.15370797285016366,
+      "free_covariance_error_fro": 0.23722217205974147,
+      "free_sliced_w1": 0.12747309987586442,
+      "free_sliced_energy": 0.011317449222911849,
+      "free_moment_w2": 0.20017935603055526,
+      "ambient_sliced_w1": 0.08073405339948686
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.5862423140087308,
+          -0.6118397825436565
+        ],
+        "free_covariance": [
+          [
+            0.830971760182394,
+            0.06061602835069242
+          ],
+          [
+            0.06061602835069242,
+            0.7275422035000197
+          ]
+        ],
+        "free_mean_error_norm": 0.1412298611660894,
+        "free_covariance_error_fro": 0.12003909511777217,
+        "free_sliced_w1": 0.12104552458067408,
+        "free_sliced_energy": 0.012376142709048105,
+        "free_moment_w2": 0.15657316285451603,
+        "ambient_sliced_w1": 0.0730824558598677
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 2.969505542285334e-17,
+        "canonical_distance_mean": 2.969505542285334e-17,
+        "canonical_distance_max": 2.482534153247273e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 2.903574561635335e-17,
+        "supplied_residual_max": 2.482534153247273e-16,
+        "free_mean": [
+          0.5254524565809487,
+          -0.5416365451071281
+        ],
+        "free_covariance": [
+          [
+            0.8201879256060779,
+            -0.0038819096181521135
+          ],
+          [
+            -0.0038819096181521135,
+            0.8024203478434366
+          ]
+        ],
+        "free_mean_error_norm": 0.04879989174642701,
+        "free_covariance_error_fro": 0.08777457612246396,
+        "free_sliced_w1": 0.09098768870030681,
+        "free_sliced_energy": 0.00534978636506956,
+        "free_moment_w2": 0.06960706286299703,
+        "ambient_sliced_w1": 0.06212736223277875
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0004874950000157696,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.5,
+    "angle": 5.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "895539d2a9b53155ce3c1447568f7f81aab74de1d92653941fc188b31ef42db0",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 2.9976021664879227e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 3.097522238704187e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 3.4638958368304884e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 2.6423307986078726e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        0.5023426610818539,
+        -0.6536901195808053
+      ],
+      "free_covariance": [
+        [
+          0.8439999120065681,
+          -0.06879700908396934
+        ],
+        [
+          -0.06879700908396934,
+          0.9448648725186238
+        ]
+      ],
+      "free_mean_error_norm": 0.15370797285016366,
+      "free_covariance_error_fro": 0.23722217205974147,
+      "free_sliced_w1": 0.12747309987586442,
+      "free_sliced_energy": 0.011317449222911849,
+      "free_moment_w2": 0.20017935603055526,
+      "ambient_sliced_w1": 0.08073405339948686
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.5862423140087308,
+          -0.6118397825436565
+        ],
+        "free_covariance": [
+          [
+            0.830971760182394,
+            0.06061602835069242
+          ],
+          [
+            0.06061602835069242,
+            0.7275422035000197
+          ]
+        ],
+        "free_mean_error_norm": 0.1412298611660894,
+        "free_covariance_error_fro": 0.12003909511777217,
+        "free_sliced_w1": 0.12104552458067408,
+        "free_sliced_energy": 0.012376142709048105,
+        "free_moment_w2": 0.15657316285451603,
+        "ambient_sliced_w1": 0.0730824558598677
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 2.969505542285334e-17,
+        "canonical_distance_mean": 2.969505542285334e-17,
+        "canonical_distance_max": 2.482534153247273e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 2.330605993358729e-17,
+        "supplied_residual_max": 3.1401849173675503e-16,
+        "free_mean": [
+          0.5254524565809487,
+          -0.5416365451071281
+        ],
+        "free_covariance": [
+          [
+            0.8201879256060779,
+            -0.0038819096181521135
+          ],
+          [
+            -0.0038819096181521135,
+            0.8024203478434366
+          ]
+        ],
+        "free_mean_error_norm": 0.04879989174642701,
+        "free_covariance_error_fro": 0.08777457612246396,
+        "free_sliced_w1": 0.09098768870030681,
+        "free_sliced_energy": 0.00534978636506956,
+        "free_moment_w2": 0.06960706286299703,
+        "ambient_sliced_w1": 0.06212736223277875
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.000633859000117809,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 45.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "5c3231e5b14af9090b514b61efa103b752caee378ed9ee500ed17875e54729d3",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 8.881784197001252e-16,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.3322676295501878e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 4.440892098500626e-16,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        0.8944691774174696,
+        -0.8704303594720507
+      ],
+      "free_covariance": [
+        [
+          0.19805062301131504,
+          0.008091173778199913
+        ],
+        [
+          0.008091173778199913,
+          0.1745130396347141
+        ]
+      ],
+      "free_mean_error_norm": 0.03008244736372975,
+      "free_covariance_error_fro": 0.02087085667729791,
+      "free_sliced_w1": 0.03950259077204034,
+      "free_sliced_energy": 0.002218581282796901,
+      "free_moment_w2": 0.03867339803730797,
+      "ambient_sliced_w1": 0.025062438129795635
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.8872702965770635,
+          -0.9230645903057257
+        ],
+        "free_covariance": [
+          [
+            0.2487099017430236,
+            -0.033503716861619466
+          ],
+          [
+            -0.033503716861619466,
+            0.1998916086490377
+          ]
+        ],
+        "free_mean_error_norm": 0.02634427215177712,
+        "free_covariance_error_fro": 0.07609004252481621,
+        "free_sliced_w1": 0.04901114653831559,
+        "free_sliced_energy": 0.0033425255650043756,
+        "free_moment_w2": 0.08427565292298017,
+        "ambient_sliced_w1": 0.02775605455688632
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.336808689942018e-17,
+        "canonical_distance_mean": 4.336808689942018e-17,
+        "canonical_distance_max": 2.220446049250313e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 4.086090590581156e-17,
+        "supplied_residual_max": 2.482534153247273e-16,
+        "free_mean": [
+          0.9063787181607791,
+          -0.9241352145349543
+        ],
+        "free_covariance": [
+          [
+            0.1996359473038019,
+            -0.007954294310662672
+          ],
+          [
+            -0.007954294310662672,
+            0.21843857376361783
+          ]
+        ],
+        "free_mean_error_norm": 0.024963906465593884,
+        "free_covariance_error_fro": 0.032064708857428674,
+        "free_sliced_w1": 0.039554078643085314,
+        "free_sliced_energy": 0.0020335137192196394,
+        "free_moment_w2": 0.043337677808157477,
+        "ambient_sliced_w1": 0.02310242271321418
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0006015719998231361,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "validation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 5.0,
+    "source_hash": "c033878494128c2090610375e128abc6f556c6b6d240cec15f70cd5c3669ed46",
+    "reference_hash": "5c3231e5b14af9090b514b61efa103b752caee378ed9ee500ed17875e54729d3",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 3.297362383136715e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 2.7755575615628914e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 3.2862601528904634e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 3.175237850427948e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 128,
+      "finite": 128,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        0.8944691774174696,
+        -0.8704303594720507
+      ],
+      "free_covariance": [
+        [
+          0.19805062301131504,
+          0.008091173778199913
+        ],
+        [
+          0.008091173778199913,
+          0.1745130396347141
+        ]
+      ],
+      "free_mean_error_norm": 0.03008244736372975,
+      "free_covariance_error_fro": 0.02087085667729791,
+      "free_sliced_w1": 0.03950259077204034,
+      "free_sliced_energy": 0.002218581282796901,
+      "free_moment_w2": 0.03867339803730797,
+      "ambient_sliced_w1": 0.025062438129795635
+    },
+    "controls": {
+      "R0": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          0.8872702965770635,
+          -0.9230645903057257
+        ],
+        "free_covariance": [
+          [
+            0.2487099017430236,
+            -0.033503716861619466
+          ],
+          [
+            -0.033503716861619466,
+            0.1998916086490377
+          ]
+        ],
+        "free_mean_error_norm": 0.02634427215177712,
+        "free_covariance_error_fro": 0.07609004252481621,
+        "free_sliced_w1": 0.04901114653831559,
+        "free_sliced_energy": 0.0033425255650043756,
+        "free_moment_w2": 0.08427565292298017,
+        "ambient_sliced_w1": 0.02775605455688632
+      },
+      "R1": {
+        "attempts": 128,
+        "finite": 128,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.336808689942018e-17,
+        "canonical_distance_mean": 4.336808689942018e-17,
+        "canonical_distance_max": 2.220446049250313e-16,
+        "canonical_distance_p99": 2.220446049250313e-16,
+        "supplied_residual_mean": 3.066586833366748e-17,
+        "supplied_residual_max": 3.1401849173675503e-16,
+        "free_mean": [
+          0.9063787181607791,
+          -0.9241352145349543
+        ],
+        "free_covariance": [
+          [
+            0.1996359473038019,
+            -0.007954294310662672
+          ],
+          [
+            -0.007954294310662672,
+            0.21843857376361783
+          ]
+        ],
+        "free_mean_error_norm": 0.024963906465593884,
+        "free_covariance_error_fro": 0.032064708857428674,
+        "free_sliced_w1": 0.039554078643085314,
+        "free_sliced_energy": 0.0020335137192196394,
+        "free_moment_w2": 0.043337677808157477,
+        "ambient_sliced_w1": 0.02310242271321418
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005625819999295345,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 90.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "1d29bcc629f582430a785d46edb415844851ee2e686e38149fb1bb7da901ce3a",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 0.0,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 2.220446049250313e-16,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 0.0,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 2.220446049250313e-16,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.009468124093561693,
+        0.016978454751909233
+      ],
+      "free_covariance": [
+        [
+          1.033212909132505,
+          0.016452360019040484
+        ],
+        [
+          0.016452360019040484,
+          0.9579413904311603
+        ]
+      ],
+      "free_mean_error_norm": 0.019439992274013707,
+      "free_covariance_error_fro": 0.05842417540967416,
+      "free_sliced_w1": 0.024764804083296482,
+      "free_sliced_energy": 0.00041331130183713816,
+      "free_moment_w2": 0.03517613838293495,
+      "ambient_sliced_w1": 0.01564648213561095
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          -0.024711290966225662,
+          -3.87971550265831e-06
+        ],
+        "free_covariance": [
+          [
+            0.9774586701368367,
+            -0.0036409052859064984
+          ],
+          [
+            -0.0036409052859064984,
+            0.9725020058713524
+          ]
+        ],
+        "free_mean_error_norm": 0.024711291270786688,
+        "free_covariance_error_fro": 0.03592719882903423,
+        "free_sliced_w1": 0.03149841894398795,
+        "free_sliced_energy": 0.0006727589194288897,
+        "free_moment_w2": 0.030621763650826105,
+        "ambient_sliced_w1": 0.018317289172180957
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.7840427391682903e-17,
+        "canonical_distance_mean": 4.7840427391682903e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 2.7494704462046923e-17,
+        "supplied_residual_max": 4.965068306494546e-16,
+        "free_mean": [
+          -0.0038773342326365394,
+          -0.02675172290318215
+        ],
+        "free_covariance": [
+          [
+            0.9977337840089442,
+            -0.003711104513002725
+          ],
+          [
+            -0.003711104513002725,
+            0.9937419812521547
+          ]
+        ],
+        "free_mean_error_norm": 0.027031248566061754,
+        "free_covariance_error_fro": 0.008476032502259428,
+        "free_sliced_w1": 0.029588968789474708,
+        "free_sliced_energy": 0.0005416037582414573,
+        "free_moment_w2": 0.02736285257040161,
+        "ambient_sliced_w1": 0.017158286160569684
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.000782132000040292,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 45.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "1d29bcc629f582430a785d46edb415844851ee2e686e38149fb1bb7da901ce3a",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.009468124093561693,
+        0.016978454751909233
+      ],
+      "free_covariance": [
+        [
+          1.033212909132505,
+          0.016452360019040484
+        ],
+        [
+          0.016452360019040484,
+          0.9579413904311603
+        ]
+      ],
+      "free_mean_error_norm": 0.019439992274013707,
+      "free_covariance_error_fro": 0.05842417540967416,
+      "free_sliced_w1": 0.024764804083296482,
+      "free_sliced_energy": 0.00041331130183713816,
+      "free_moment_w2": 0.03517613838293495,
+      "ambient_sliced_w1": 0.01564648213561095
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          -0.024711290966225662,
+          -3.87971550265831e-06
+        ],
+        "free_covariance": [
+          [
+            0.9774586701368367,
+            -0.0036409052859064984
+          ],
+          [
+            -0.0036409052859064984,
+            0.9725020058713524
+          ]
+        ],
+        "free_mean_error_norm": 0.024711291270786688,
+        "free_covariance_error_fro": 0.03592719882903423,
+        "free_sliced_w1": 0.03149841894398795,
+        "free_sliced_energy": 0.0006727589194288897,
+        "free_moment_w2": 0.030621763650826105,
+        "ambient_sliced_w1": 0.018317289172180957
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.7840427391682903e-17,
+        "canonical_distance_mean": 4.7840427391682903e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 2.783628549340318e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          -0.0038773342326365394,
+          -0.02675172290318215
+        ],
+        "free_covariance": [
+          [
+            0.9977337840089442,
+            -0.003711104513002725
+          ],
+          [
+            -0.003711104513002725,
+            0.9937419812521547
+          ]
+        ],
+        "free_mean_error_norm": 0.027031248566061754,
+        "free_covariance_error_fro": 0.008476032502259428,
+        "free_sliced_w1": 0.029588968789474708,
+        "free_sliced_energy": 0.0005416037582414573,
+        "free_moment_w2": 0.02736285257040161,
+        "ambient_sliced_w1": 0.017158286160569684
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005464160001338314,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 15.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "1d29bcc629f582430a785d46edb415844851ee2e686e38149fb1bb7da901ce3a",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.1102230246251565e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.2434497875801753e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.009468124093561693,
+        0.016978454751909233
+      ],
+      "free_covariance": [
+        [
+          1.033212909132505,
+          0.016452360019040484
+        ],
+        [
+          0.016452360019040484,
+          0.9579413904311603
+        ]
+      ],
+      "free_mean_error_norm": 0.019439992274013707,
+      "free_covariance_error_fro": 0.05842417540967416,
+      "free_sliced_w1": 0.024764804083296482,
+      "free_sliced_energy": 0.00041331130183713816,
+      "free_moment_w2": 0.03517613838293495,
+      "ambient_sliced_w1": 0.01564648213561095
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          -0.024711290966225662,
+          -3.87971550265831e-06
+        ],
+        "free_covariance": [
+          [
+            0.9774586701368367,
+            -0.0036409052859064984
+          ],
+          [
+            -0.0036409052859064984,
+            0.9725020058713524
+          ]
+        ],
+        "free_mean_error_norm": 0.024711291270786688,
+        "free_covariance_error_fro": 0.03592719882903423,
+        "free_sliced_w1": 0.03149841894398795,
+        "free_sliced_energy": 0.0006727589194288897,
+        "free_moment_w2": 0.030621763650826105,
+        "ambient_sliced_w1": 0.018317289172180957
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.7840427391682903e-17,
+        "canonical_distance_mean": 4.7840427391682903e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.020863389926828e-17,
+        "supplied_residual_max": 9.930136612989092e-16,
+        "free_mean": [
+          -0.0038773342326365394,
+          -0.02675172290318215
+        ],
+        "free_covariance": [
+          [
+            0.9977337840089442,
+            -0.003711104513002725
+          ],
+          [
+            -0.003711104513002725,
+            0.9937419812521547
+          ]
+        ],
+        "free_mean_error_norm": 0.027031248566061754,
+        "free_covariance_error_fro": 0.008476032502259428,
+        "free_sliced_w1": 0.029588968789474708,
+        "free_sliced_energy": 0.0005416037582414573,
+        "free_moment_w2": 0.02736285257040161,
+        "ambient_sliced_w1": 0.017158286160569684
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005561870000292402,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.0,
+    "angle": 5.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "1d29bcc629f582430a785d46edb415844851ee2e686e38149fb1bb7da901ce3a",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.0524914273446484e-13,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 9.592326932761353e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 9.392486788328824e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.0436096431476471e-13,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        -0.009468124093561693,
+        0.016978454751909233
+      ],
+      "free_covariance": [
+        [
+          1.033212909132505,
+          0.016452360019040484
+        ],
+        [
+          0.016452360019040484,
+          0.9579413904311603
+        ]
+      ],
+      "free_mean_error_norm": 0.019439992274013707,
+      "free_covariance_error_fro": 0.05842417540967416,
+      "free_sliced_w1": 0.024764804083296482,
+      "free_sliced_energy": 0.00041331130183713816,
+      "free_moment_w2": 0.03517613838293495,
+      "ambient_sliced_w1": 0.01564648213561095
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          -0.024711290966225662,
+          -3.87971550265831e-06
+        ],
+        "free_covariance": [
+          [
+            0.9774586701368367,
+            -0.0036409052859064984
+          ],
+          [
+            -0.0036409052859064984,
+            0.9725020058713524
+          ]
+        ],
+        "free_mean_error_norm": 0.024711291270786688,
+        "free_covariance_error_fro": 0.03592719882903423,
+        "free_sliced_w1": 0.03149841894398795,
+        "free_sliced_energy": 0.0006727589194288897,
+        "free_moment_w2": 0.030621763650826105,
+        "ambient_sliced_w1": 0.018317289172180957
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 4.7840427391682903e-17,
+        "canonical_distance_mean": 4.7840427391682903e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 2.7165074730454363e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          -0.0038773342326365394,
+          -0.02675172290318215
+        ],
+        "free_covariance": [
+          [
+            0.9977337840089442,
+            -0.003711104513002725
+          ],
+          [
+            -0.003711104513002725,
+            0.9937419812521547
+          ]
+        ],
+        "free_mean_error_norm": 0.027031248566061754,
+        "free_covariance_error_fro": 0.008476032502259428,
+        "free_sliced_w1": 0.029588968789474708,
+        "free_sliced_energy": 0.0005416037582414573,
+        "free_moment_w2": 0.02736285257040161,
+        "ambient_sliced_w1": 0.017158286160569684
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005621500001780078,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 90.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 2.6645352591003757e-15,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 2.220446049250313e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.3322676295501878e-15,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.7763568394002505e-15,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.111245349990408e-17,
+        "supplied_residual_max": 4.965068306494546e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0006300889999693027,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 45.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 2.6645352591003757e-15,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 4.440892098500626e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 2.220446049250313e-15,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 2.220446049250313e-15,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.1603883382379807e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005734359999678418,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 15.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.176836406102666e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.0436096431476471e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.420397735320809e-17,
+        "supplied_residual_max": 9.930136612989092e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005674579999777052,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "oracle",
+    "rho": 0.9,
+    "angle": 5.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": null,
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 9.392486788328824e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.0325074129013956e-13,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.1235457009206584e-13,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.0502709812953981e-13,
+        "all_finite": true
+      },
+      "fresh-accelerated-32x1_vs_fresh-joint-32x1": {
+        "max_absolute_difference": 1.0036416142611415e-13,
+        "all_finite": true
+      },
+      "both-accelerated-32x1_vs_both-joint-32x1": {
+        "max_absolute_difference": 1.0125233984581428e-13,
+        "all_finite": true
+      },
+      "fresh-accelerated-32x2_vs_fresh-joint-32x2": {
+        "max_absolute_difference": 9.969802761133906e-14,
+        "all_finite": true
+      },
+      "both-accelerated-32x2_vs_both-joint-32x2": {
+        "max_absolute_difference": 9.14823772291129e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "paired percentile 95%, fixed reference, one training seed, no multiplicity adjustment",
+      "repeats": 256,
+      "seed": 20261717,
+      "refresh_delta_free_sliced_w1": {
+        "joint": {
+          "fresh-fixed": [
+            -0.5618025413373386,
+            -0.5162304533322314
+          ],
+          "both-eta": [
+            -0.6412616112759046,
+            -0.5862154669031855
+          ],
+          "interaction": [
+            -0.08942196304993678,
+            -0.05812744111629911
+          ]
+        },
+        "split8": {
+          "fresh-fixed": [
+            -0.7511625564221023,
+            -0.6563305102955173
+          ],
+          "both-eta": [
+            -0.7961404559392524,
+            -0.700259378881202
+          ],
+          "interaction": [
+            -0.058931782221301576,
+            -0.027515065019723603
+          ]
+        },
+        "accelerated": {
+          "fresh-fixed": [
+            -0.5618025413373389,
+            -0.5162304533322317
+          ],
+          "both-eta": [
+            -0.641261611275905,
+            -0.5862154669031856
+          ],
+          "interaction": [
+            -0.08942196304993663,
+            -0.05812744111629896
+          ]
+        }
+      }
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.1475896110841684e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005165580000721093,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "learned",
+    "rho": 0.9,
+    "angle": 90.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 0.0,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 2.220446049250313e-16,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 0.0,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 2.220446049250313e-16,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.111245349990408e-17,
+        "supplied_residual_max": 4.965068306494546e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0006104760000198439,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "learned",
+    "rho": 0.9,
+    "angle": 45.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.1102230246251565e-15,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.1603883382379807e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005404579999321868,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "learned",
+    "rho": 0.9,
+    "angle": 15.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 1.1546319456101628e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 1.2878587085651816e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 1.2434497875801753e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "disabled"
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.420397735320809e-17,
+        "supplied_residual_max": 9.930136612989092e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.000572112999861929,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  },
+  {
+    "run": "confirmation",
+    "velocity": "learned",
+    "rho": 0.9,
+    "angle": 5.0,
+    "source_hash": "1a3baccc2ab414cfc100b79e3ace105099b3587587a9a1c8c31806356aec2e70",
+    "reference_hash": "0af9fdb4cca52f919551492bf6f8d59e75e0ad98defebaf874faea8c02af6adb",
+    "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+    "equivalences": {
+      "fixed-accelerated_vs_fixed-joint": {
+        "max_absolute_difference": 1.0413891970983968e-13,
+        "all_finite": true
+      },
+      "eta-accelerated_vs_eta-joint": {
+        "max_absolute_difference": 9.192646643896296e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated_vs_fresh-joint": {
+        "max_absolute_difference": 9.769962616701378e-14,
+        "all_finite": true
+      },
+      "both-accelerated_vs_both-joint": {
+        "max_absolute_difference": 9.14823772291129e-14,
+        "all_finite": true
+      },
+      "fresh-accelerated-32x1_vs_fresh-joint-32x1": {
+        "max_absolute_difference": 1.0880185641326534e-13,
+        "all_finite": true
+      },
+      "both-accelerated-32x1_vs_both-joint-32x1": {
+        "max_absolute_difference": 1.0302869668521453e-13,
+        "all_finite": true
+      },
+      "fresh-accelerated-32x2_vs_fresh-joint-32x2": {
+        "max_absolute_difference": 9.592326932761353e-14,
+        "all_finite": true
+      },
+      "both-accelerated-32x2_vs_both-joint-32x2": {
+        "max_absolute_difference": 9.481304630298837e-14,
+        "all_finite": true
+      }
+    },
+    "paired_intervals": {
+      "status": "paired percentile 95%, fixed reference, one training seed, no multiplicity adjustment",
+      "repeats": 256,
+      "seed": 20261717,
+      "refresh_delta_free_sliced_w1": {
+        "joint": {
+          "fresh-fixed": [
+            -0.3852736607122415,
+            -0.34895874445549485
+          ],
+          "both-eta": [
+            -0.48333104331544047,
+            -0.4401490115622994
+          ],
+          "interaction": [
+            -0.10687436362792696,
+            -0.07859969207355441
+          ]
+        },
+        "split8": {
+          "fresh-fixed": [
+            -0.46927266981829496,
+            -0.39458716501779423
+          ],
+          "both-eta": [
+            -0.5023095918661546,
+            -0.42745758651845117
+          ],
+          "interaction": [
+            -0.043627426716529624,
+            -0.019928935973463152
+          ]
+        },
+        "accelerated": {
+          "fresh-fixed": [
+            -0.3852736607122415,
+            -0.34895874445549485
+          ],
+          "both-eta": [
+            -0.48333104331544047,
+            -0.4401490115622994
+          ],
+          "interaction": [
+            -0.10687436362792696,
+            -0.07859969207355441
+          ]
+        }
+      }
+    },
+    "noise_floor": {
+      "attempts": 2000,
+      "finite": 2000,
+      "nonfinite": 0,
+      "metric_population": "all finite attempts; no feasibility filtering",
+      "tolerance": 1e-10,
+      "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+      "canonical_feasible_fraction": 1.0,
+      "supplied_feasible_fraction": 1.0,
+      "canonical_residual_mean": 0.0,
+      "canonical_distance_mean": 0.0,
+      "canonical_distance_max": 0.0,
+      "canonical_distance_p99": 0.0,
+      "supplied_residual_mean": 0.0,
+      "supplied_residual_max": 0.0,
+      "free_mean": [
+        1.7995427275518552,
+        1.794826582538498
+      ],
+      "free_covariance": [
+        [
+          0.1871508361223464,
+          -0.002717827254612961
+        ],
+        [
+          -0.002717827254612961,
+          0.19027013362301817
+        ]
+      ],
+      "free_mean_error_norm": 0.005193587038146903,
+      "free_covariance_error_fro": 0.004792063954899267,
+      "free_sliced_w1": 0.010683112953712473,
+      "free_sliced_energy": 0.0001451409921059757,
+      "free_moment_w2": 0.007580992280659469,
+      "ambient_sliced_w1": 0.0061404705760288196
+    },
+    "controls": {
+      "R0": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 0.0,
+        "canonical_distance_mean": 0.0,
+        "canonical_distance_max": 0.0,
+        "canonical_distance_p99": 0.0,
+        "supplied_residual_mean": 0.0,
+        "supplied_residual_max": 0.0,
+        "free_mean": [
+          1.7945208435446085,
+          1.8073013837289678
+        ],
+        "free_covariance": [
+          [
+            0.19066578990815775,
+            0.002999152622136419
+          ],
+          [
+            0.002999152622136419,
+            0.1914963440078673
+          ]
+        ],
+        "free_mean_error_norm": 0.009128601197351831,
+        "free_covariance_error_fro": 0.004546664106069506,
+        "free_sliced_w1": 0.0115634199351927,
+        "free_sliced_energy": 0.00020280178312317293,
+        "free_moment_w2": 0.010503346065386242,
+        "ambient_sliced_w1": 0.006879091437762875
+      },
+      "R1": {
+        "attempts": 2000,
+        "finite": 2000,
+        "nonfinite": 0,
+        "metric_population": "all finite attempts; no feasibility filtering",
+        "tolerance": 1e-10,
+        "support": "SPD Gaussian has full ambient support; conditional support is the fixed affine plane",
+        "canonical_feasible_fraction": 1.0,
+        "supplied_feasible_fraction": 1.0,
+        "canonical_residual_mean": 5.1656201376131516e-17,
+        "canonical_distance_mean": 5.1656201376131516e-17,
+        "canonical_distance_max": 4.965068306494546e-16,
+        "canonical_distance_p99": 4.440892098500626e-16,
+        "supplied_residual_mean": 3.1475896110841684e-17,
+        "supplied_residual_max": 6.280369834735101e-16,
+        "free_mean": [
+          1.810305595315265,
+          1.7905371099844527
+        ],
+        "free_covariance": [
+          [
+            0.1852473811858196,
+            0.0006816389293537305
+          ],
+          [
+            0.0006816389293537305,
+            0.18839562920346867
+          ]
+        ],
+        "free_mean_error_norm": 0.013991125124462107,
+        "free_covariance_error_fro": 0.005107901184017211,
+        "free_sliced_w1": 0.013589698740293518,
+        "free_sliced_energy": 0.00028655803385637876,
+        "free_moment_w2": 0.015182384070958163,
+        "ambient_sliced_w1": 0.008041094529813445
+      }
+    },
+    "setup_cost": {
+      "wall_seconds": 0.0005985010000131297,
+      "affine_svds": 4,
+      "affine_setup_solves": 4,
+      "two_plane_normalizations": 2,
+      "two_plane_inner_products": 4
+    }
+  }
+]

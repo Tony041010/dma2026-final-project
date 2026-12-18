@@ -10,7 +10,8 @@ if TYPE_CHECKING:
 from time import perf_counter
 
 
-def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None = None) -> Path:
+def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None = None,
+        *, renoise: bool = False) -> Path:
     import numpy as np
     from .accounting import Cost
     from .artifacts import fresh_directory,provenance,write_json,array_hash
@@ -32,15 +33,20 @@ def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None
         if metadata['architecture']['dimension']!=4 or metadata['training_config']['rho']!=.9:
             raise ValueError('requires frozen rho=.9 4D checkpoint')
         learned.velocity(np.zeros((1,4),dtype=config.dtype),0.)
-    path=fresh_directory(output,'split-repair')
+    if renoise and (config.sweeps != (8,) or config.refinement_steps):
+        raise ValueError('renoise study requires sweeps=[8] and no refinement_steps')
+    path=fresh_directory(output,'renoise' if renoise else 'split-repair')
     write_json(path/'config.json',{**asdict(config),'checkpoint':metadata,
-        'adaptive_cap':256,'adaptive_tolerance':config.tolerance,
-        'target':'true Gaussian conditional on canonical x1,x2; Euclidean supplied-residual tube -> zero width',
+        **({'study': 'endpoint noise x source refresh x projector',
+            'secondary': 'at 64 steps rho=.9 angle=5, also 32x1 and 32x2 for fresh and both',
+            'intervals': 'refresh on minus off, 5 degrees, rho=.9, main grid only'}
+           if renoise else {'adaptive_cap':256,'adaptive_tolerance':config.tolerance,
+            'uncertainty':f'{config.bootstrap} paired repeats against M5-S8 only at rho=.9 and smallest angle'}),
+        'candidate':'two sweeps then z1+(z2-z1)/sin^2(theta) for two affine hyperplanes',
+        'F0_variants':'project d+nu eta then interpolate with fresh epsilon',
+        'conditional_target':'true Gaussian conditional on canonical x1,x2; Euclidean supplied-residual tube -> zero width',
         'streams':'source=seed; ref/R0/floor/eta/epsilon=SeedSequence([seed+1..5,round((rho+1)*1e8)]); bootstrap=seed+6 directly; no old held-out pools',
-        'candidate':'two full sweeps then z1+(z2-z1)/sin^2(theta); two affine hyperplanes only; no joint solve, no true covariance',
-        'F0_variants':'project d+nu eta using joint/split/accelerated operator then fresh epsilon; exact accelerated version equals declared F0',
         'timing':'sequential, traces included, metrics/reference/post/setup excluded; learned adapter warmed once',
-        'uncertainty':f'{config.bootstrap} paired repeats against M5-S8 only at rho=.9 and smallest angle; other cases no intervals; fixed reference/F0 paths',
         'fidelity':'16-direction tangent sliced W1 and sliced energy; full covariance; all finite attempts, no feasibility filtering'})
     prov=provenance(root);prov.update(learned_model=learned is not None,checkpoint=metadata)
     write_json(path/'provenance.json',prov)
@@ -87,11 +93,20 @@ def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None
             velocity=learned if kind=='learned' else GaussianOracle(data)
             results={'M0':ode(velocity,source,steps,config.batch,c,config.trace_count)}
             results['M1']=terminal(results['M0'].samples,c,config.batch)
-            results['M3-base']=reinterpolate(velocity,source,steps,config.batch,c,config.trace_count)
-            for key,correction in [('M5-S8',split8),('M5-adaptive',adaptive),('M5-accelerated',accelerated)]:
-                results[key]=reinterpolate(velocity,source,steps,config.batch,c,config.trace_count,correction=correction)
-            for key,correction in [('F0',None),('F0-split8',split8),('F0-accelerated',accelerated)]:
-                results[key]=flower(velocity,source,steps,config.batch,c,rng(4),rng(5),config.trace_count,correction=correction)
+            settings_by_method = {}
+            if renoise:
+                from .renoise import factorial, refresh_intervals
+                secondary = steps == 64 and rho == .9 and angle == 5.
+                cells, settings_by_method, pairs = factorial(
+                    velocity, source, config, c, split8, accelerated, rng, secondary)
+                results.update(cells)
+            else:
+                pairs = [('M5-accelerated','M3-base'),('F0-accelerated','F0')]
+                results['M3-base']=reinterpolate(velocity,source,steps,config.batch,c,config.trace_count)
+                for key,correction in [('M5-S8',split8),('M5-adaptive',adaptive),('M5-accelerated',accelerated)]:
+                    results[key]=reinterpolate(velocity,source,steps,config.batch,c,config.trace_count,correction=correction)
+                for key,correction in [('F0',None),('F0-split8',split8),('F0-accelerated',accelerated)]:
+                    results[key]=flower(velocity,source,steps,config.batch,c,rng(4),rng(5),config.trace_count,correction=correction)
             if kind=='oracle' and angle==max(config.angles):
                 results['M3-unsteered']=reinterpolate(velocity,source,steps,config.batch,None,config.trace_count)
             case=path/f'case-{len(summaries):02d}-{kind}';case.mkdir()
@@ -113,7 +128,7 @@ def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None
             write_json(case/'oracle-population.json',moments)
             population_seconds=perf_counter()-start
             equivalences={}
-            for left,right in [('M5-accelerated','M3-base'),('F0-accelerated','F0')]:
+            for left,right in pairs:
                 delta=np.abs(outputs[left]-outputs[right])
                 equivalences[left+'_vs_'+right]={'max_absolute_difference':float(delta.max()),'all_finite':bool(np.isfinite(delta).all())}
             row={'case':case.name,'velocity_source':kind,'rho':rho,'theta':angle,'steps':steps,
@@ -124,7 +139,13 @@ def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None
                  'oracle_population_seconds':population_seconds,'methods':methods,'equivalences':equivalences,
                  'controls':{k:summarize_angle(arrays[k],ref,canonical,c,tm,tc,config.tolerance) for k in ['R0','R1']},
                  'noise_floor':summarize_angle(arrays['floor'],ref,canonical,c,tm,tc,config.tolerance),
-                 'paired_intervals':paired_angle_intervals({k:v for k,v in outputs.items() if k!='M3-unsteered'},ref,config.bootstrap if rho==.9 and angle==min(config.angles) else 0,config.seed+6,baseline='M5-S8'),
+                 'settings_by_method': settings_by_method,
+                 'paired_intervals': (
+                     refresh_intervals(outputs, ref, config.bootstrap if rho==.9 and angle==5. else 0, config.seed+6)
+                     if renoise else paired_angle_intervals(
+                         {k:v for k,v in outputs.items() if k!='M3-unsteered'}, ref,
+                         config.bootstrap if rho==.9 and angle==min(config.angles) else 0,
+                         config.seed+6, baseline='M5-S8')),
                  'stored_pre_post_bytes':sum(2*r.samples.nbytes for r in results.values()),'memory_note':'logical arrays, excludes traces/temporaries; not peak memory'}
             write_json(case/'summary.json',row);summaries.append(row)
             status['completed_cases'].append(case.name);write_json(path/'status.json',status)
@@ -140,6 +161,7 @@ def run(config: 'AngleConfig', output: Path, root: Path, checkpoint: Path | None
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path,required=True)
+    parser.add_argument('--renoise', action='store_true', help='run the paired noise ablation instead of the repair comparison')
     parser.add_argument('--checkpoint',type=Path)
     parser.add_argument('--output',type=Path,default=Path('local/runs'))
     args=parser.parse_args()
@@ -150,8 +172,8 @@ def main() -> None:
     from .angle_study import load_angle_config
     config=load_angle_config(args.config)
     if config.refinement_steps:raise ValueError('repair study has no implicit refinement sweep; use explicit step configs')
-    path=run(config,args.output,Path(__file__).resolve().parents[2],args.checkpoint)
-    print('repair complete:',path)
+    path=run(config,args.output,Path(__file__).resolve().parents[2],args.checkpoint,renoise=args.renoise)
+    print('renoise complete:' if args.renoise else 'repair complete:',path)
 
 
 if __name__=='__main__':main()

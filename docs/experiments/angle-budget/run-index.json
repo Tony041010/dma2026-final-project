@@ -1,0 +1,213 @@
+{
+  "path": "local/runs/20261215T034139167411Z-angle-budget-13d443f1",
+  "check": "local/runs/20261215T034250585545Z-angle-check-43b13ba6",
+  "config": {
+    "samples": 2000,
+    "references": 10000,
+    "steps": 64,
+    "seeds": [
+      20261810,
+      20261820,
+      20261830
+    ],
+    "angles": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+    ],
+    "baseline": 8,
+    "increment": 10,
+    "cap": 4000,
+    "tolerance": 1e-10,
+    "close": 0.01,
+    "workers": 6,
+    "batch": 2000,
+    "rho": 0.9,
+    "target": [
+      2,
+      2
+    ],
+    "dtype": "float64",
+    "torch_threads": 1,
+    "checkpoint": {
+      "sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+      "path": "local/runs/20261214T122411931830Z-train-e1aa73ee/checkpoint.pt",
+      "training_config": {
+        "rho": 0.9,
+        "dimension": 4,
+        "width": 64,
+        "depth": 2,
+        "batch": 128,
+        "updates": 10000,
+        "learning_rate": 0.001,
+        "validation": 4096,
+        "validate_every": 200,
+        "seed": 20261420,
+        "dtype": "float32",
+        "device": "cpu",
+        "threads": 1
+      },
+      "architecture": {
+        "dimension": 4,
+        "width": 64,
+        "depth": 2
+      },
+      "dtype": "float32",
+      "selected_update": 9800,
+      "torch": "2.10.0+cu128",
+      "torch_threads": 1,
+      "torch_interop_threads": 14
+    },
+    "seeds_by_role": "source 0, reference +1, control +2, eta +4, epsilon +5"
+  },
+  "controls": [
+    {
+      "source": "4919732bc4c01d6a3ed0b15d50b0390c8e0d3d0d0754a0edeb505baf56f0a70b",
+      "reference": "07baf2ae6df1d504ac4d249962865a8530e74b7bcbb3701a7dd283f1c11db7b2",
+      "control": "fa98d2aee11c0c119e5c6a97730daf741616362f87c40e419af3026674315d27",
+      "setup_and_sampling_seconds": 0.0021253740001156984,
+      "normal_draws": 32000,
+      "control_sw1": 0.01670490491394175,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    },
+    {
+      "source": "813ab59660c3b787ddb8ac90c8858deb2dc5a0d21129b07cb2ca347c3f516150",
+      "reference": "0aa38f30c95bea4c54d8894b05677f8a71184bd924fd6f5eff56ae5db1f1d228",
+      "control": "157a093e29973912d24027b547164821af2d01b9111cef2bdec82c299f4e35a4",
+      "setup_and_sampling_seconds": 0.001210301999890362,
+      "normal_draws": 32000,
+      "control_sw1": 0.01436251227730057,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    },
+    {
+      "source": "63ae57f5396712caa6363ed27b8f6d70bb5d3bbe618368a6b456a224f589665b",
+      "reference": "85d6afb45cf6565c2de6e6cfbf670de00482c6d05666b30a5af7844086aaacd9",
+      "control": "204ff6279ff52e77fc5633921864024228a9d85270eba3321a82e2c2f79801b6",
+      "setup_and_sampling_seconds": 0.0007437310000568687,
+      "normal_draws": 32000,
+      "control_sw1": 0.015623664865952834,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    }
+  ],
+  "baseline_count": 216,
+  "grid_count": 2592,
+  "rechecks": {
+    "state": "complete",
+    "count": 282,
+    "max_delta": 4.440892098500626e-16
+  },
+  "median_sampler_seconds": {
+    "both_joint": 0.07357622050017198,
+    "both_literal": 0.11181225300015285,
+    "fixed_joint": 0.06119685650014617,
+    "fixed_literal": 0.0996553214999949
+  }
+}

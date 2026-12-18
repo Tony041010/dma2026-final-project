@@ -1,0 +1,7 @@
+samples = 2000
+references = 10000
+seeds = [20261940, 20261950, 20261960]
+angles = [15]
+followup = true
+tolerance = 1e-10
+checkpoint_sha256 = "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15"

@@ -37,27 +37,49 @@ def flower(oracle: Velocity, source: Array, steps: int, batch: int, constraint: 
            trace_count: int = 8, *,
            correction: Callable[[Array, int, Cost], Array] | None = None) -> SampleResult:
     """gamma=1. Independent eta and refreshed epsilon on every iteration."""
+    return endpoint_sampler(oracle, source, steps, batch, constraint, eta_rng, epsilon_rng,
+                            trace_count, correction=correction)
+
+
+def endpoint_sampler(oracle: Velocity, source: Array, steps: int, batch: int, constraint: Affine,
+                     eta_rng: np.random.Generator | None, epsilon_rng: np.random.Generator | None,
+                     trace_count: int = 8, *, repeats: int = 1,
+                     correction: Callable[[Array, int, Cost], Array] | None = None) -> SampleResult:
+    """Factorial FM update. None disables endpoint noise or reuses the initial source.
+
+    Each grid interval has repeats-1 same-time project/renoise updates before
+    advancing. Counts include every model evaluation and final unused epsilon.
+    """
     validate(source, steps, batch)
-    if eta_rng is epsilon_rng:
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError('repeats must be a positive integer')
+    if eta_rng is not None and eta_rng is epsilon_rng:
         raise ValueError('use separate eta and epsilon generators')
-    cost = Cost(steps=steps)
+    cost = Cost(steps=steps*repeats)
     start = perf_counter()
     x = source.copy()
     trace = Trace(source, constraint, trace_count)
-    for i in range(steps):
-        t, s = i/steps, (i+1)/steps
+    for j in range(steps*repeats):
+        t = (j // repeats) / steps
+        s = ((j+1) // repeats) / steps
         d = x + (1-t)*evaluate(oracle, x, t, batch, cost)
-        mean = project(constraint, d, batch, cost) if correction is None else None
-        # Whole-population draws make results independent of oracle batching.
-        eta = eta_rng.standard_normal(source.shape).astype(source.dtype)
-        epsilon = epsilon_rng.standard_normal(source.shape).astype(source.dtype)
-        cost.normal_draws += 2*source.size
+        # Independent role streams preserve pairing when either factor is disabled.
+        if eta_rng is not None:
+            eta = eta_rng.standard_normal(source.shape).astype(source.dtype)
+            cost.normal_draws += source.size
         if correction is None:
-            z = mean + uncertainty(t)*(eta@constraint.null_projector.T)
+            z = project(constraint, d, batch, cost)
+            if eta_rng is not None:
+                z += uncertainty(t)*(eta@constraint.null_projector.T)
         else:
-            # For exact affine P, P(d+nu eta)=P(d)+nu P_null eta.
-            # Finite splitting is an explicitly approximate local conditioning ablation.
-            z = correction(d+uncertainty(t)*eta,batch,cost)
+            # With exact affine P, P(d+nu eta)=P(d)+nu P_null eta.
+            # Finite sweeps can leave normal noise in the endpoint.
+            raw = d if eta_rng is None else d + uncertainty(t)*eta
+            z = correction(raw, batch, cost)
+        epsilon = source
+        if epsilon_rng is not None:
+            epsilon = epsilon_rng.standard_normal(source.shape).astype(source.dtype)
+            cost.normal_draws += source.size
         x = (1-s)*epsilon + s*z
         trace.add(s, x, d, z, query_time=t)
     cost.wall_seconds = perf_counter()-start

@@ -334,3 +334,231 @@ paper as a source for larger affine families. The reading record distinguishes
 inspected algorithm sections from follow-up derivations. This documentation task
 selects reading and proposal preparation; experimental selection remains in the
 bounded-protocol workflow.
+
+## 2026-12-14 — separate endpoint uncertainty and source refresh
+
+User-selected 2 × 2 × 3 factorial. Cross local endpoint perturbation on/off
+with fresh/fixed interpolation noise for joint, split8 and accelerated projection.
+Use the existing affine FM correction. PPR v3 §3.2 Algorithm 2 motivates a
+secondary check at 5 degrees, rho=.9 with fresh source and both choices of
+uncertainty. Use 32 steps with one extra correction at each current time before
+advancing (64 model evaluations), plus 32 ordinary steps to separate grid
+changes. These FM updates project endpoints directly. No gradient through the
+denoiser and no claim of full PPR reproduction.
+
+Freeze protocol before running. Use the repair settings on independent pools:
+validation seed 20261701, oracle only, offset (1,-1), 32 steps, n=128,
+1,000 references, rho=0/.5/.9, 45 and 5 degrees. Confirmation seed 20261711,
+offset (2,2), 64 steps, n=2,000, 10,000 references, rho=0/.9 oracle and .9
+learned, angles 90/45/15/5. Use CPU, one thread, 128 batch, tolerance 1e-10.
+Primary comparison at .9/5 degrees: paired change in free sliced W1 when
+refreshing with and without uncertainty. Use 256 paired percentile resamples
+conditional on fixed references for each velocity source. Retain pre/post
+metrics and all failures. No tuning or seed selection. Original ignored 4D
+checkpoint absent from clone. Train once with configs/train_gaussian4d.toml,
+select by validation MSE and freeze before confirmation. Compare within this run.
+
+Frozen before steering: validation selected 9800, validation MSE 1.367996,
+oracle excess .012014, unconditional coordinate W1 .05881/.04078/.03869/.05073,
+zero nonfinite. Checkpoint SHA256 bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15
+matches the 2026-12-11 checkpoint byte for byte. Use this one model for every
+learned comparison.
+
+Pre-confirmation checks passed: 46 tests, six validation cases with no nonfinite
+outputs or solve failures. Accelerated and joint agree to 4e-14. No changes to
+the frozen study settings.
+
+Confirmation completed for all 12 cases without nonfinite outputs or failed
+solves. At rho=.9 and 5 degrees the frozen joint sampler scored .51397, .53927,
+.14487 and .07560 in fixed, endpoint-only, refresh-only and both order. Eight
+sweeps still gave .76049 with both noises. The 32x2 repeat scored .07754 for
+joint with both noises, close to .07560 for 64x1. Keep both comparisons and
+their costs in the [study report](../experiments/renoise/README.md). This
+confirmation pool has now been inspected.
+
+## 2026-12-14 — angular scan and minimum sweep budgets
+
+Freeze before inspecting results. Compare joint and eight literal ordered sweeps
+at every multiple of 5 degrees from 5 to 90. Run both fixed M3/M5 and the two-noise
+F0 pair with the same 4D rho=.9 checkpoint, 64 steps, x1=x2=2, 2,000 samples and
+10,000 references per pool. Use three new independent paired pools (20261810,
+20261820, 20261830) and single-threaded CPU kernels. Use a full population batch.
+Report error to the true reference and the direct paired free-coordinate sample
+law distance separately. Define close as direct sliced W1 <= .01 in every pool,
+and also report the first grid point satisfying that plus 100% canonical and
+supplied feasibility at 1e-10 before terminal repair. Use 10,20,... at every
+angle through strict success, including angles already close at eight. Evaluate
+the exact finite ordered map by powering its 2D matrix at each budget, and run
+the entire sampler anew. Use literal sweeps for the baseline timing comparison.
+Grid jobs may run concurrently, so exclude their wall times from speed comparisons.
+
+All 18 angles completed for both samplers. At eight sweeps the 0.01 free-law
+criterion first passed at 35° and strict feasibility first passed at 80°.
+The common 5° thresholds were 300 sweeps for F0, 310 for fixed source and
+2,710 for strict feasibility in both. The centered recurrence verified each
+boundary and predecessor across all pools. Secondary margins and 4D diagnostics
+are descriptive. [Evidence](../experiments/angle-budget/README.md).
+
+## 2026-12-15 — repeat the angle scan with mean constraint violation
+
+Repeat both studies with the same frozen checkpoint, seeds, inputs, tolerances
+and sweep grid. This checks reproducibility on the same pools. Define MCV as
+the mean Euclidean distance to the fixed intersection before terminal repair.
+Report it for joint and eight-sweep runs, then at the first close and strict
+sweep budgets. Check distances directly against saved samples.
+
+All 216 baselines, 2,592 grid trajectories and 282 boundary checks reproduced
+the earlier metrics apart from timing. Independent distance calculations on
+the saved pre/post coordinates confirmed all 108 MCV values in the tables.
+The same seeds limit this result to reproducibility on the original samples.
+
+## 2026-12-15 — fixed total sweep allocation
+
+User-selected study. The checkout lacked the ignored model. Recreated it once
+with the original training command, update 9800 and identical SHA256
+bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15.
+Freeze before sampling. Use the angle study's two learned samplers, target,
+tolerance, 64 steps and sample/reference counts with fresh paired seeds
+20261910, 20261920 and 20261930. Primary 15° sits near the historical close
+boundary at 30 sweeps. Check 10° and 20°. Use sequential literal sweeps.
+
+Spend 1920 sweeps per trajectory. Use 21/22/21 steps with the requested
+counts, trimming middle-heavy to 50 on the two middle-block edges.
+Adaptive uses mean supplied residual after one paid sweep relative to its
+past geometric mean. Add 15 times the natural log ratio to remaining mean
+budget, round and clamp to 10–50 while keeping the suffix attainable.
+Include a terminal reserve (15 early, 30 elsewhere, 345 last). At 15° also
+lower one of seven consecutive nine-step windows to 18, raise the other 54
+nonterminal steps to 32, keep the last at 30. Compare direct free SW1 to
+joint, free SW1 to truth, MCV and both feasibility tests before/after repair.
+Report paired seed variation and costs. No tuning. Check budget invariants
+and oracle controls before confirmation.
+
+### Separate scheduling follow-up, frozen before fresh sampling
+
+After seeing the first paired 15° results, combine late spending and a final
+reserve. Keep 10/15/50 sweeps on steps 1–21/22–43/44–63, leaving 380 on
+step 64. On independent 15° pools 20261940/50/60 repeat joint, uniform,
+increasing and reserve alongside this combined schedule in both modes.
+Success requires direct SW1 <= .01 and 100% canonical and supplied feasibility
+before repair in every pool. Report true-reference discrepancies separately.
+Keep the first study intact. This follow-up tests a data-informed choice.
+
+Both runs completed. In all six primary window comparisons the largest
+departure from joint followed a cut at steps 46–54. The combined allocation
+passed both criteria on all six fresh sampler/pool pairs. The [report](../experiments/sweep-schedule/README.md)
+records the cost, accuracy trade-off and limitations. All six seeds are now
+historical. Saved-sample audit passed for 198 trajectories and 52 tests passed.
+
+## 2026-12-15 — sensitivity measurement and allocation
+
+Freeze A and B before the new runs. Use the frozen 4D model, both sampling
+modes, 64 steps, primary 15° and transfer checks 10°/20°. A uses validation
+seed 20262000, 256 paired sources and uniform 30-sweep powered maps. Inject
+one outward unit normal residual scaled by .01 after one chosen projection,
+replay the full path with shared noise, measure mean paired final free norm
+change divided by .01. Repeat at .005 for stability. Use the .01 curve only.
+
+B uses fresh seeds 20262010/20/30, 2000 samples and 10000 references each.
+Reuse the fixed-budget study protocol and its joint, uniform, increasing,
+residual adaptive and Combined controls. Give the new schedules the same
+380 final sweeps as Combined at all angles. Include a uniform prefix with
+that reserve. On the first 63 steps greedily allocate extra sweeps by
+largest remaining weight times cos²(angle) per additional sweep. Use S
+alone, S times validation mean one-sweep error, or S times current batch
+one-sweep error with validation forecast for future steps. Include an
+online error-only control with the same reserve. Minimum one paid sweep.
+Report truth SW1, direct SW1 to joint, MCV and strict feasibility, with
+precomputation costs separate. No test-time tuning or claim of optimality.
+
+A completed 774 trajectories. At 15° Both peaked at step 54 and Original
+at step 56, stable under halving the injected error. B completed 180
+trajectories. At 15° Both the offline and live schedules scored 0.001370
+and 0.001300 to joint with full feasibility. At 10° the live schedule
+missed both criteria. All four seeds have been inspected. [Evidence](../experiments/sensitivity/README.md).
+
+## 2026-12-17 — CIFAR-10 two-observation reconstruction
+
+User selected CIFAR-10 in place of the proposed MNIST experiment. Use the
+official binary archive. Train one small unconditional CPU velocity CNN on
+the first 9,500 examples of train batch 1. Select by fixed validation FM
+MSE on rows 9500–9755, calibrate on disjoint rows starting at 9756, then
+freeze. No labels or reconstruction metrics in model selection. Check the
+whole archive checksum and match the training data hash before test scoring.
+The run uses a small subset to bound CPU cost.
+
+Freeze the initial study before inspecting held-out outputs. In each 4×4
+block observe the RGB average and 12 randomly selected pixel positions
+(all channels). No clipping in metrics. q = 12/16. PPR Algorithm 2 adapted
+to FM time, Euler prediction, one project-renoise round per step and a
+single through-denoiser gradient step toward a detached joint or split target.
+At clean time the denoiser is identity and the update takes the full step.
+Use 64 steps, ordered known-pixel then mean projection, joint control,
+uniform sweep grid 1,2,4,8,16,30,64 and 8/30 per-step equivalent budgets.
+Compare increasing, residual feedback, sensitivity only, sensitivity ×
+validation error and sensitivity × live error. Match terminal reserves
+within controlled comparisons. Evaluate raw and repaired feasibility,
+paired tangent difference to joint, diversity and reconstruction on hidden
+pixels. Calibration uses training data only. No claim of access to the true
+conditional distribution or exact reproduction of a published benchmark.
+
+### Controls fixed after calibration and before viewing test examples
+
+The 8-sweep validation response peaked at step 61 for both perturbation sizes.
+Use h=.01 RMS. Add a transfer control that replaces only the live schedule's
+S with the saved 4D Both 15° curve. Retain CIFAR validation errors and q.
+Also repeat the literal previous Combined schedule at 1,920 and the earlier
+unreserved residual controller at 1,920. The primary comparison uses 512
+and 1,920 total sweeps. Give each new controlled prefix 112 final sweeps
+(q^111 < 1.4e-14). Compare flat, increasing (1:3:5), residual only, S only,
+offline product and online product. Primary endpoint is paired tangent RMSE
+on missing pixels to joint. Report hidden reference PSNR, MCV and both
+tolerance tests pre/post. First 36 test images in three disjoint batches,
+two independent draws per image. The separate constant-fill control uses
+the same measurements. Do not select schedules on test results.
+
+Before evaluating test data, extend the uniform controls by the earlier
+10,20,…,100 grid to locate a strict pass, retaining all predeclared points.
+For a descriptive image-scale match use mean paired tangent RMSE ≤ 1/255
+in each pool. Report the first tested point and the first joint pass with
+all attempts feasible. The image-scale margin is independent of the 4D SW1
+criterion. Preserve failures even if no budget passes.
+
+Completed 105 group runs with 2,520 finite outputs. Because the first joint
+timings varied, replayed joint and three low-budget schedules on the first
+group with warm-up and rotated order. Outputs matched exactly and median
+joint time was lowest. At 512 sweeps, offline and online sensitivity weighting
+both reached 100% feasibility and 25.5943 dB hidden PSNR. The [report](../experiments/cifar-ppr/README.md)
+records calibration costs, image-scale discrepancy and limitations.
+
+## 2026-12-17 — CIFAR-10 C and D
+
+User selected two further PPR problems with the frozen update 4750 CNN.
+Keep the 64-step predictor/VJP/refresh rule and tolerances. C observes aligned
+4×4 block means and valid windows shifted by (2,2), stride 4. D observes
+12 known pixels per block and a separable Gaussian blur sampled at block
+centers (sigma 1.5, ten taps per axis, reflection boundary). Use cached
+joint and individual affine maps. No range projection. Validate on training
+batch 1 indices 9764–9771 with seed 20262210. A mask-only calibration screen
+checked blur widths 1.5/1.8/2 for conditioning. Freeze 1.5 before scoring.
+
+Use test indices 36–71, groups of 12 with seeds 20262220/30/40, two draws
+per image, matched across methods and problems. Probe each problem independently
+with the 8-sweep baseline and RMS perturbations .01/.005. Multiple contraction
+rates now exist. Use the largest squared cosine q across the group as a
+conservative scheduling proxy. Online error is the RMS first-family residual
+in image coordinates after one sweep. Reserve the smaller of half the budget
+and 1+ceil(log(1e-12)/log(q)) for the last step. Retain the previous fixed 112
+reserve as a secondary control at 512 and 1920. At 256/512/1024/1920 compare
+uniform, matched flat reserve, offline and online sensitivity schedules against
+joint. Measure paired tangent RMSE and PSNR on all pixels in C and hidden
+pixels in D. Report pre/post feasibility, costs including setup, projection,
+calibration and wall time. Use rotated ordering after warm-up. Do not tune on
+test images. First draw of the first four cases for the reconstruction figures.
+
+Both problems completed. Peak steps were 55 and 60. At 1,024 sweeps
+online allocation achieved full feasibility and similar PSNR to joint.
+The offline product matched that quality at lower overhead. Cached joint
+was fastest. All 114 scored trajectories passed the independent QR audit
+and 61 tests passed. The [report](../experiments/cifar-cd/README.md)
+keeps the low-budget failures and post-repair outcomes.

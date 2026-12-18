@@ -16,6 +16,8 @@
 | `accounting.py`, `artifacts.py` | Operation counts, fresh directories, hashes and provenance |
 | `pilot.py`, `angle_study.py`, `repair_study.py` | The three bounded experiment runners |
 | `plotting.py`, `comparison.py`, `angle_comparison.py`, `repair_report.py` | Figures and curated evidence |
+| `renoise.py`, `renoise_report.py` | Paired noise ablations, bootstrap and export for the repair runner's `--renoise` mode |
+| `angle_budget.py`, `angle_budget_check.py`, `angle_budget_report.py` | Angular scan, independent threshold checks and export |
 | `cli.py` | Main CLI and numerical-library thread setup |
 
 Configs live in `configs/`; numerical and integration tests live in `test/`.
@@ -44,7 +46,7 @@ singular-value bound and records cap exhaustion.
 
 ## Validation
 
-The current suite has 42 passing tests. It covers conditional moments and support,
+The current suite has 50 passing tests, including paired noise and repeat checks. It covers conditional moments and support,
 Euclidean/covariance-aware corrections, oracle identities, ODE refinement,
 projection geometry, fixed-intersection invariance, split convergence, exact
 population recurrences, normal-to-tangent feedback, failure retention, budgets,

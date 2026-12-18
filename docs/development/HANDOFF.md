@@ -4,17 +4,11 @@
 
 ## Current state
 
-Three stages are complete: the 2D Gaussian study, the 4D fixed-intersection angle
-study, and the failure-analysis/repair follow-up. The package implements analytic
-Gaussian references and unconditional FM oracles, M0/M1/M3/F0, M5 finite splitting,
-two-plane acceleration, residual-adaptive splitting, optional MLP training,
-metrics, provenance, costs and figures. The final software check has 42 passing
-tests: `local/test/repair-final-tests.log`.
-
-Read the [project report](../PROJECT_REPORT.md) for the findings and the
-[experiment index](../experiments/README.md) for evidence. The next research
-experiment awaits selection. The report proposes larger affine constraint
-families as the first computational test.
+Nine studies are complete. The [scheduling study](../experiments/sweep-schedule/README.md)
+extends the angle scan with a fixed total sweep count. The current test suite
+has 61 passing tests. All six scheduling pools have been inspected.
+The recreated 4D checkpoint is in `local/runs/20261215T035323861194Z-train-e563885c`.
+The [experiment index](../experiments/README.md) links the earlier studies.
 
 ## Frozen checkpoints
 
@@ -22,8 +16,9 @@ families as the first computational test.
 |---|---:|---|
 | 2D, rho=.9 | 8000 / 10000 | `local/runs/20261211T093341108754Z-train-6d272e62` |
 | 4D, rho=.9 | 9800 / 10000 | `local/runs/20261211T114827936681Z-train-a93d152d` |
+| CIFAR-10, width 32 | 4750 / 5000 | `local/runs/20261217T112813976076Z-cifar-train-c8a5a6a0` |
 
-Both were selected by independent validation velocity MSE and frozen before
+All were selected by independent validation velocity MSE and frozen before
 learned steering. The repair study reuses the 4D checkpoint.
 
 2D checkpoint SHA256:
@@ -33,6 +28,44 @@ learned steering. The repair study reuses the 4D checkpoint.
 `bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15`.
 
 ## Latest result
+
+The [CIFAR-10 C/D study](../experiments/cifar-cd/README.md) reused update
+4750. Calibration indices 9764–9771 and test indices 36–71 have now been
+inspected. See the [run index](../experiments/cifar-cd/run-index.json).
+
+## Previous CIFAR-10 pilot
+
+See the [CIFAR-10 pilot](../experiments/cifar-ppr/README.md) and its
+[run index](../experiments/cifar-ppr/run-index.json). The calibration images
+and first 36 test images are now historical. Keep future evaluations disjoint.
+
+## Earlier sensitivity result
+
+The [sensitivity study](../experiments/sensitivity/README.md) used validation
+seed 20262000 and fresh sampling seeds 20262010/20/30, all now inspected.
+The 15° Both response peaked at step 54. An offline allocation approached
+the online result at lower cost. The 10° case missed both criteria.
+
+## Earlier scheduling result
+
+At 15°, allocating 10/15/50/380 sweeps to steps 1–21/22–43/44–63/64
+passed both criteria for Original and Both across three fresh pools.
+See the [run index](../experiments/sweep-schedule/run-index.json).
+
+## Earlier angle scan
+
+The [angle scan](../experiments/angle-budget/README.md) measured the first 10-sweep
+grid points matching joint projection in three new paired sampling pools.
+
+## Source refresh result
+
+The [source refresh study](../experiments/renoise/README.md) replicated the
+4D checkpoint hash. Refreshing the source alone gave joint SW₁ 0.14487 at 5°.
+Adding endpoint uncertainty gave 0.07560, with mean variance 0.1788 against
+0.19. A same-time repeat gave 0.07754 at the same evaluation count. The
+[run index](../experiments/renoise/run-index.json) locates the new pools.
+
+## Earlier repair result
 
 Fresh confirmation at rho=.9, x1=x2=2, 5 degrees and 64 steps gives learned free
 sliced W1 of 1.19403 for eight-sweep M5, .52105 for accelerated M5, and .05787

@@ -1,0 +1,15 @@
+checkpoint_sha256 = "a8d36d4089a135a5ab8e966b64dbf4c550da631da632f046614ca319babd1d48"
+calibration_seed = 20262210
+calibration_start = 9764
+calibration_size = 8
+test_start = 36
+seeds = [20262220, 20262230, 20262240]
+images = 12
+draws = 2
+budgets = [256, 512, 1024, 1920]
+sigma = 1.5
+delta = 0.01
+steps = 64
+threads = 4
+gradient_scale = 0.25
+tolerance = 1e-10

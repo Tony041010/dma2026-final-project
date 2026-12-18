@@ -1,0 +1,10 @@
+samples = 2000
+references = 10000
+seeds = [20262010, 20262020, 20262030]
+angles = [15, 10, 20]
+tolerance = 1e-10
+checkpoint_sha256 = "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15"
+validation_seed = 20262000
+validation_samples = 256
+deltas = [0.01, 0.005]
+reserve = 380

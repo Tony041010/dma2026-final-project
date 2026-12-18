@@ -63,9 +63,11 @@ FLOWER combines an endpoint mean, local Gaussian observation conditioning,
 uncertainty sampling and refreshed-source interpolation. Our F0 uses its affine
 noiseless limit. [Official implementation](https://github.com/mehrsapo/Flower).
 
-**Project follow-up:** isolate uncertainty and source refresh in a small factorial
-ablation. Reuse the same projection backend and frozen velocity model. This would
-identify which stochastic choices account for the remaining variance differences.
+The [paired ablation](../experiments/renoise/README.md) separates uncertainty
+from source refresh and adds a same-time repeat inspired by
+[Predict-Project-Renoise, §3.2 and Algorithm 2](https://arxiv.org/abs/2601.21033).
+PPR optimizes the noisy state through the denoiser. The ablation uses direct
+endpoint projection and the straight-line FM forward kernel.
 **Reading record:** inspected the method and sampling algorithm; the repository
 provides the published implementation and citation.
 
@@ -209,3 +211,13 @@ is algebraically its declared local affine conditioning step when projection is
 exact. The repair study composes that local conditioning step with classical projection
 acceleration. See [the analysis](../experiments/split-repair/analysis.md) for equations,
 information access, failure predictions and numerical limits.
+
+## CIFAR-10 follow-up, 2026-12-17
+
+[Predict-Project-Renoise v3, §3.2 and Algorithm 2](https://arxiv.org/html/2601.21033v3)
+uses a predictor followed by optimization over the noisy state through a
+denoiser and same-time forward noising. The [CIFAR-10 pilot](../experiments/cifar-ppr/protocol.md)
+uses an FM Euler predictor, one through-denoiser gradient update toward
+a detached geometric target, then a fresh FM source at the same time.
+The sweep budget counts family projections inside target construction.
+The prior source refresh study did not implement this gradient step.

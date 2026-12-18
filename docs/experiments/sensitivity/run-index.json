@@ -1,0 +1,389 @@
+{
+  "validation": "local/runs/20261215T054645758820Z-sensitivity-5590e0db",
+  "study": "local/runs/20261215T054746991476Z-schedule-db088763",
+  "config": {
+    "samples": 2000,
+    "references": 10000,
+    "seeds": [
+      20262010,
+      20262020,
+      20262030
+    ],
+    "angles": [
+      15,
+      10,
+      20
+    ],
+    "tolerance": 1e-10,
+    "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+    "validation_seed": 20262000,
+    "validation_samples": 256,
+    "deltas": [
+      0.01,
+      0.005
+    ],
+    "reserve": 380,
+    "validation": "local/runs/20261215T054645758820Z-sensitivity-5590e0db",
+    "target": [
+      2.0,
+      2.0
+    ],
+    "rho": 0.9,
+    "steps": 64,
+    "budget": 1920,
+    "dtype": "float64",
+    "batch": 2000,
+    "checkpoint": {
+      "sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+      "path": "local/runs/20261215T035323861194Z-train-e563885c/checkpoint.pt",
+      "training_config": {
+        "rho": 0.9,
+        "dimension": 4,
+        "width": 64,
+        "depth": 2,
+        "batch": 128,
+        "updates": 10000,
+        "learning_rate": 0.001,
+        "validation": 4096,
+        "validate_every": 200,
+        "seed": 20261420,
+        "dtype": "float32",
+        "device": "cpu",
+        "threads": 1
+      },
+      "architecture": {
+        "dimension": 4,
+        "width": 64,
+        "depth": 2
+      },
+      "dtype": "float32",
+      "selected_update": 9800,
+      "torch": "2.10.0+cu128",
+      "torch_threads": 1,
+      "torch_interop_threads": 14
+    },
+    "roles": "source +0, reference +1, control +2, eta +4, epsilon +5"
+  },
+  "inputs": {
+    "20262010": {
+      "source": "e0907c621b43a00c1ee6e6339c80201457eff139efd2f7064789ca3b927e0539",
+      "reference": "1b6bb610342825072b8854ff63aae69a565a2318f0c5d79fc76474dec7cd8a10",
+      "control": "6e84d89e03adb60c2f0a4fbb2df696e2c094f3cac790f7e598c2e934ae50a242",
+      "setup_and_sampling_seconds": 0.001918981999551761,
+      "normal_draws": 32000,
+      "control_sw1": 0.011873429083431704,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    },
+    "20262020": {
+      "source": "cd8d58d665365cca9cd1faa37d6178a0b4096f907c6afbb175ecff97ddce2c7f",
+      "reference": "f5af1f35f8108f8b2661055a3170468ac66ef67fe491041110c962d07a3d1cec",
+      "control": "f8babb372717f81cdf128cfd2eaa8b11dab1f2d317e56ead1401ca326836c8ab",
+      "setup_and_sampling_seconds": 0.001167743999758386,
+      "normal_draws": 32000,
+      "control_sw1": 0.017458685659064846,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    },
+    "20262030": {
+      "source": "ebd9750a37c04112bffe4c5f21f7ea350c4dbac6f621a8db8945127dc1a26302",
+      "reference": "aaedc3ff11de276efe8e932022af94fbc3d7211e7abe76d4b2a7c1bb8a39e046",
+      "control": "a028905229516c10894e742efe5ec3b00540649e8647d612d0e0a0cb4738ccd2",
+      "setup_and_sampling_seconds": 0.0008196960006898735,
+      "normal_draws": 32000,
+      "control_sw1": 0.014493820540851125,
+      "target_mean": [
+        2.0,
+        2.0,
+        1.8,
+        1.8
+      ],
+      "target_covariance": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18999999999999995,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.18999999999999995
+        ]
+      ]
+    }
+  },
+  "probes": [
+    {
+      "angle": 15,
+      "mode": "both",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9659258262890683,
+          0.25881904510252074,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.449489742783178
+      ],
+      "condition": 7.595754112725149,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0008671519990457455,
+      "elapsed_seconds": 2.08763842100052,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    },
+    {
+      "angle": 15,
+      "mode": "fixed",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9659258262890683,
+          0.25881904510252074,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.449489742783178
+      ],
+      "condition": 7.595754112725149,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0006295429993770085,
+      "elapsed_seconds": 1.7222404629992525,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    },
+    {
+      "angle": 10,
+      "mode": "both",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.984807753012208,
+          0.17364817766693033,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.316911861358277
+      ],
+      "condition": 11.430052302761345,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0006344350003928412,
+      "elapsed_seconds": 2.036913130001267,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    },
+    {
+      "angle": 10,
+      "mode": "fixed",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.984807753012208,
+          0.17364817766693033,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.316911861358277
+      ],
+      "condition": 11.430052302761345,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0007506109996029409,
+      "elapsed_seconds": 1.7359880050007632,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    },
+    {
+      "angle": 20,
+      "mode": "both",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9396926207859084,
+          0.3420201433256687,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.563425528223154
+      ],
+      "condition": 5.671281819617709,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0005439380001917016,
+      "elapsed_seconds": 2.036222666998583,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    },
+    {
+      "angle": 20,
+      "mode": "fixed",
+      "A": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9396926207859084,
+          0.3420201433256687,
+          0.0,
+          0.0
+        ]
+      ],
+      "b": [
+        2.0,
+        2.563425528223154
+      ],
+      "condition": 5.671281819617709,
+      "rank": 2,
+      "deltas": [
+        0.01,
+        0.005
+      ],
+      "setup_seconds": 0.0005172740002308274,
+      "elapsed_seconds": 1.7334355849998246,
+      "model_calls": 8256,
+      "model_examples": 2113536,
+      "map_calls": 8320
+    }
+  ]
+}

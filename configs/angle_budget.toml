@@ -1,0 +1,10 @@
+samples = 2000
+references = 10000
+steps = 64
+seeds = [20261810, 20261820, 20261830]
+angles = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90]
+baseline = 8
+increment = 10
+cap = 4000
+tolerance = 1e-10
+close = 0.01

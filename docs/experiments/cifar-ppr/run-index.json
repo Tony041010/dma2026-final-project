@@ -1,0 +1,107 @@
+{
+  "study": "local/runs/20261217T114041546528Z-cifar-test-bb24ed1b",
+  "timing": "local/runs/20261217T114247086917Z-cifar-timing-82a330c6",
+  "train": "local/runs/20261217T112813976076Z-cifar-train-c8a5a6a0",
+  "validation": "local/runs/20261217T112944701225Z-cifar-curve-704aa103",
+  "config": {
+    "threads": 4,
+    "train_seed": 20262100,
+    "train_size": 9500,
+    "validation_size": 256,
+    "width": 32,
+    "updates": 5000,
+    "validate_every": 250,
+    "batch": 32,
+    "lr": 0.001,
+    "steps": 64,
+    "calibration_seed": 20262110,
+    "calibration_size": 8,
+    "seeds": [
+      20262120,
+      20262130,
+      20262140
+    ],
+    "images": 12,
+    "draws": 2,
+    "known": 12,
+    "block": 4,
+    "sweeps": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      30,
+      64
+    ],
+    "budgets": [
+      8,
+      30
+    ],
+    "reserve": 112,
+    "tolerance": 1e-10,
+    "delta": 0.01,
+    "gradient_scale": 0.25
+  },
+  "training": {
+    "state": "complete",
+    "seconds": 81.00394311799937,
+    "selected": {
+      "update": 4750,
+      "validation": 0.2605407238006592,
+      "train": 0.24056529998779297,
+      "seconds": 77.68369596499997
+    },
+    "sha256": "a8d36d4089a135a5ab8e966b64dbf4c550da631da632f046614ca319babd1d48",
+    "parameters": 63308,
+    "examples": 160000,
+    "validation_examples": 5120
+  },
+  "archive_md5": "c32a1d4ab5d03f1284b67883e8d87530",
+  "validation_curve": "648a111e7fa20b669a04e7d259e9754641d4714c68482381afadb753ad0dfe93",
+  "transfer": "425c778faa12109df128619aa0c649f808cedd564ada3a7ab23176b9c48f261f",
+  "bootstrap_seed": 20262150,
+  "fill_psnr": [
+    21.342788643557146,
+    19.83642023461754,
+    21.292597596696737
+  ],
+  "inputs": [
+    {
+      "images": "5bccee08878ab855bc26599825223818f5378d72b5761a5ce0b7dceda511dda3",
+      "mask": "6b02e850d4292ade9339c5ad67e2728daaf8bc5392e8722345ba85f8e289bc12",
+      "source": "1741cb222268aa198e2ea320e8b76e1ff7902852b2ca09947f9723b3fb26ac04",
+      "noises": "3b827ab6b10fd2a7e86c6323c45183cb780a1d7d83547919715c58f817e37344",
+      "rank": 2496,
+      "free": 576,
+      "q": 0.75,
+      "seed": 20262120,
+      "copies": 2,
+      "normal_draws": 4792320
+    },
+    {
+      "images": "ca1c1c3ab7d5073bd572e33bf1e53ec1042ed510e7c050ad3cd7f3da06bb6e16",
+      "mask": "89bab1378e07cb029491deb113c0091e074b9dd472ef174b04cc70e59e5e527a",
+      "source": "f5acbd5083387b15e9ce073dd4fc164a2a87b8b42169ed140ba6036e2951f9d6",
+      "noises": "bccd657009bf44e1cc44f0158dcc8d887af8473d3a7ee0819ac54cda050c71fd",
+      "rank": 2496,
+      "free": 576,
+      "q": 0.75,
+      "seed": 20262130,
+      "copies": 2,
+      "normal_draws": 4792320
+    },
+    {
+      "images": "f21289903b7824ac9570278f3422d9804364f8f19f4a477cd0ecc4b1fe2862a2",
+      "mask": "f560f180e7b3ba95316562b3d9ad556a05efab7cbd3642b810989f2b898b2cac",
+      "source": "9bdd51c128319a53413018704f6cbc6d123ec02e8d941988399067f244565d77",
+      "noises": "608d0f1fdc90646589731d8794d86750cf8190312c71158b4bd82b0271f2eff0",
+      "rank": 2496,
+      "free": 576,
+      "q": 0.75,
+      "seed": 20262140,
+      "copies": 2,
+      "normal_draws": 4792320
+    }
+  ]
+}

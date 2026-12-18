@@ -1,0 +1,362 @@
+{
+  "main": {
+    "path": "local/runs/20261215T035436688298Z-schedule-096f886a",
+    "config": {
+      "samples": 2000,
+      "references": 10000,
+      "seeds": [
+        20261910,
+        20261920,
+        20261930
+      ],
+      "angles": [
+        15,
+        10,
+        20
+      ],
+      "probe_angle": 15,
+      "tolerance": 1e-10,
+      "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+      "target": [
+        2.0,
+        2.0
+      ],
+      "rho": 0.9,
+      "steps": 64,
+      "budget": 1920,
+      "dtype": "float64",
+      "batch": 2000,
+      "checkpoint": {
+        "sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+        "path": "local/runs/20261215T035323861194Z-train-e563885c/checkpoint.pt",
+        "training_config": {
+          "rho": 0.9,
+          "dimension": 4,
+          "width": 64,
+          "depth": 2,
+          "batch": 128,
+          "updates": 10000,
+          "learning_rate": 0.001,
+          "validation": 4096,
+          "validate_every": 200,
+          "seed": 20261420,
+          "dtype": "float32",
+          "device": "cpu",
+          "threads": 1
+        },
+        "architecture": {
+          "dimension": 4,
+          "width": 64,
+          "depth": 2
+        },
+        "dtype": "float32",
+        "selected_update": 9800,
+        "torch": "2.10.0+cu128",
+        "torch_threads": 1,
+        "torch_interop_threads": 14
+      },
+      "roles": "source +0, reference +1, control +2, eta +4, epsilon +5"
+    },
+    "inputs": {
+      "20261910": {
+        "source": "2eb5e251c8eb7c4bc8da3ee8e765fe09df741c8e34f44ab68fe5629468395592",
+        "reference": "b7e99b6268455af3db7e9bb7c419c26281a2e05bee33a1af08eb93d16dd6c9c3",
+        "control": "fa9cf54e81014a93473dc35f926ac946778e30de776ea219001b8dc21bf5579e",
+        "setup_and_sampling_seconds": 0.0019091300000582123,
+        "normal_draws": 32000,
+        "control_sw1": 0.012603560590854592,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      },
+      "20261920": {
+        "source": "6b056168b267d6928098fd30fdab19c923c8f5395a5a1ed114a85d165ae9a46a",
+        "reference": "af1834132d1deafba82f79efc7d40c7d98feb362af11e0988d12e23345483d7b",
+        "control": "248b7c54ef44824d67b64ec0f102c43c67969933c7381e5a4995c880080edac3",
+        "setup_and_sampling_seconds": 0.0008318610007336247,
+        "normal_draws": 32000,
+        "control_sw1": 0.010583203664911445,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      },
+      "20261930": {
+        "source": "3a547130424d39751dc541e6d506c5d4161bee4845b40df4324341f8534a5dbf",
+        "reference": "06445f843a8a9406cc556551413b8bd0ccc8fc325e742cf7ddbc3a6678a88047",
+        "control": "c6246738ae1dd84b3939a6c88821c322fd2705c972b1f6053af14acc1c9e07e1",
+        "setup_and_sampling_seconds": 0.0007784170002196333,
+        "normal_draws": 32000,
+        "control_sw1": 0.01250487584841667,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      }
+    }
+  },
+  "followup": {
+    "path": "local/runs/20261215T035519281610Z-schedule-58a5f7a8",
+    "config": {
+      "samples": 2000,
+      "references": 10000,
+      "seeds": [
+        20261940,
+        20261950,
+        20261960
+      ],
+      "angles": [
+        15
+      ],
+      "followup": true,
+      "tolerance": 1e-10,
+      "checkpoint_sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+      "target": [
+        2.0,
+        2.0
+      ],
+      "rho": 0.9,
+      "steps": 64,
+      "budget": 1920,
+      "dtype": "float64",
+      "batch": 2000,
+      "checkpoint": {
+        "sha256": "bab3a25d1fc5d5cb2c33de635d9adc3b66b9adab59b4b028eb8a33eb91692b15",
+        "path": "local/runs/20261215T035323861194Z-train-e563885c/checkpoint.pt",
+        "training_config": {
+          "rho": 0.9,
+          "dimension": 4,
+          "width": 64,
+          "depth": 2,
+          "batch": 128,
+          "updates": 10000,
+          "learning_rate": 0.001,
+          "validation": 4096,
+          "validate_every": 200,
+          "seed": 20261420,
+          "dtype": "float32",
+          "device": "cpu",
+          "threads": 1
+        },
+        "architecture": {
+          "dimension": 4,
+          "width": 64,
+          "depth": 2
+        },
+        "dtype": "float32",
+        "selected_update": 9800,
+        "torch": "2.10.0+cu128",
+        "torch_threads": 1,
+        "torch_interop_threads": 14
+      },
+      "roles": "source +0, reference +1, control +2, eta +4, epsilon +5"
+    },
+    "inputs": {
+      "20261940": {
+        "source": "867de5c543aa3c233eebfc7bad4154a0f8353b1d8a8a86232c0c48636705f406",
+        "reference": "142bb8d7163663bc85844da4204aef018b460d80a733f9df6b00f25d00d84ef8",
+        "control": "ba7309efee8eb66d3be735ee6b2219c37970d97019cc7ca780533293c7abcb6a",
+        "setup_and_sampling_seconds": 0.002132099999471393,
+        "normal_draws": 32000,
+        "control_sw1": 0.013373054534135724,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      },
+      "20261950": {
+        "source": "d5326ef96246cb3c3ad0d6edb360e16a3d454a87cefee88a8c3dd6acd9b2bdb4",
+        "reference": "aac92e2870eaae01f0ad1ad032a68fecc420f94a53160174df10eb5cd2684260",
+        "control": "439255e88e81d84773b1c00bb10bd05fcfc8f53d10b9fc1e4259473bc9e94354",
+        "setup_and_sampling_seconds": 0.001598651999302092,
+        "normal_draws": 32000,
+        "control_sw1": 0.013732398581101181,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      },
+      "20261960": {
+        "source": "b6b665f68550ff9745c316b0cbdcb194c8f26bda2060e4f0cc87c2998b2d491b",
+        "reference": "24145e573e982fad495838736a8ff7e6b723b8f327d989d5c32bf37972b5071d",
+        "control": "295b5de36b27aa5dac2d33ce7cbf9db997e12848b6e996f4e25a4210c777ace2",
+        "setup_and_sampling_seconds": 0.0012780180004483555,
+        "normal_draws": 32000,
+        "control_sw1": 0.01929700223996766,
+        "target_mean": [
+          2.0,
+          2.0,
+          1.8,
+          1.8
+        ],
+        "target_covariance": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.18999999999999995,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.18999999999999995
+          ]
+        ]
+      }
+    }
+  }
+}

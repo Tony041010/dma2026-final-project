@@ -2,7 +2,7 @@
 
 [Documentation map](README.md)
 
-**Status: completed experiments and proposed next steps, 2026-12-11.**
+**Status: completed experiments and proposed next steps, 2026-12-17.**
 
 We studied whether a frozen flow-matching model can generate the correct
 conditional distribution when equality constraints are imposed at inference.
@@ -15,9 +15,12 @@ in these experiments.
 
 ## 1. What data did we try?
 
-All active experiments use synthetic Gaussian data. Their conditional distributions
+The first seven studies use synthetic Gaussian data. Their conditional distributions
 are known analytically, allowing us to distinguish geometric feasibility from
-conditional-distribution accuracy.
+conditional-distribution accuracy. The [CIFAR-10 study](experiments/cifar-ppr/protocol.md)
+adds real images with known measurements. Each test observation has one
+held-out original. We can evaluate reconstruction and agreement with joint,
+while the full true conditional distribution remains unknown.
 
 | Study | Data and constraints | Purpose |
 |---|---|---|
@@ -25,6 +28,8 @@ conditional-distribution accuracy.
 | Second study | Zero-mean 4D Gaussian, unit variances, correlation rho in pairs (x1,x3) and (x2,x4), rho=0 or .9; impose x1=x2=2 | Test constraint-family angle while preserving two free dimensions and the same conditional target |
 | Repair validation | Same 4D covariance family, rho=0/.5/.9; impose (x1,x2)=(1,-1); angles 45° and 5° | Check the proposed repair at an intermediate correlation and a different offset |
 | Repair confirmation | Same 4D family, rho=0 or .9; impose x1=x2=2; angles 90°/45°/15°/5° | Confirm the repair on fresh oracle and learned-model samples |
+| CIFAR-10 C/D | Two shifted grids of means or blurred samples with known pixels | Measure allocation with coupled constraints and multiple convergence rates |
+| CIFAR-10 | 32×32 RGB, 8×8 block means and 12 known positions per 4×4 block | Evaluate sensitivity allocation with a learned nonlinear image denoiser |
 
 For the 2D data,
 
@@ -71,6 +76,8 @@ oracle isolates integration, projection and steering effects from learning error
 | Residual-adaptive M5 | Continue family sweeps until a geometry-based residual bound meets tolerance, capped at 256 per endpoint | 4D repair study |
 | Accelerated M5 | Two complete family sweeps followed by angle-aware extrapolation | 4D repair study |
 | Split/accelerated F0 | Apply finite or accelerated family projection to F0's randomized endpoint | 4D repair study |
+| Noise ablation | Cross fixed/fresh source with endpoint uncertainty off/on for three projectors and test a same-time repeat | 4D source refresh study |
+| PPR adaptation | Euler prediction, one noisy-state gradient update through the denoiser, same-time renoising | CIFAR-10 |
 | R0/R1 | Direct analytic conditional draws / true-covariance Gaussian correction of true unconditional draws | Privileged correctness controls |
 
 M3 is the simplified endpoint-reinterpolation update defined in the specification.
@@ -78,7 +85,7 @@ Its endpoint predictor returns a conditional mean. F0 uses the affine noiseless
 limit documented in the first-check protocol. R0/R1 use true distribution
 parameters; the geometric repair uses constraint normals and offsets.
 
-The learned models have two width-64 SiLU hidden layers: 4,546 parameters in 2D
+The Gaussian velocity networks have two width-64 SiLU hidden layers: 4,546 parameters in 2D
 and 4,804 in 4D. Each trains unconditionally using independent-linear-path velocity
 regression on state and time. Each final budget is 10,000 updates;
 independent validation selects update 8000 in 2D and 9800 in 4D. The initial
@@ -86,7 +93,7 @@ independent validation selects update 8000 in 2D and 9800 in 4D. The initial
 per dimension. Checkpoints are frozen before learned steering/confirmation and
 shared across compatible methods. The repair study reuses the frozen 4D model.
 
-All research runs use CPU, one numerical-library thread, float64 sampler states
+Gaussian studies use CPU, one numerical-library thread, float64 sampler states
 and projections, and float32 learned-network computation. Main confirmations use
 2,000 source samples and 10,000 independent reference samples, usually at 64
 steps. We also ran oracle screens and selected 16/32/64/128-step checks, as
@@ -195,10 +202,92 @@ the true covariance.
 
 **The project provides a controlled failure analysis and a verified two-plane repair.**
 
-The main limitations are Gaussian data, small dimension, one learned seed per
+For the initial studies the main limitations are Gaussian data, small dimension, one learned seed per
 dimension, a restricted set of targets/angles, conditional bootstrap uncertainty,
 and a repair restricted to two affine hyperplanes. Tiny angles amplify roundoff.
-There are currently 42 passing software/numerical tests covering the implementation.
+### E. Source refresh lowers error and endpoint uncertainty restores spread
+
+A [paired ablation](experiments/renoise/README.md) on a fresh pool separated
+the two noise choices in F0. With the same frozen 4D model at 5°, joint free
+SW₁ fell from 0.51397 with a fixed source to 0.14487 when refreshing the source.
+Mean marginal variance fell to 0.0803 against a target of 0.19. Adding endpoint
+uncertainty brought variance to 0.1788 and SW₁ to 0.07560. Endpoint noise alone
+scored 0.53927. With both noises, eight sweeps still scored 0.76049 and left
+all samples infeasible before the terminal correction.
+
+A PPR-inspired same-time repeat gave 0.07754 for 32 intervals with two queries
+each versus 0.07560 for 64 intervals with one query each. This single-seed
+experiment uses direct endpoint projection. The later CIFAR-10 pilot includes a through-denoiser update.
+
+### F. Small angles require much larger sweep budgets
+
+The [5° angle scan](experiments/angle-budget/README.md) tested 18 angles
+with both F0 and fixed-source interpolation. At eight sweeps, direct free
+SW₁ to joint was at most 0.01 across three sampling pools from 35° onward.
+All samples passed the equality tolerances from 80° onward. At 5°, matching
+the free-coordinate distribution needed 300 sweeps with both noises and
+310 with fixed source. Adding strict feasibility required 2,710 sweeps for
+both, measured on a grid spaced by ten sweeps per step.
+
+The 2026-12-15 rerun reproduced these thresholds. With both noises and eight
+sweeps, mean constraint violation (MCV) fell from 0.946 at 5° to 5.59 × 10⁻⁷ at
+60°, while feasibility remained 0% at both angles. The [MCV tables](experiments/angle-budget/README.md#mean-constraint-violation-mcv)
+give the average distance to the intersection before terminal repair.
+
+### G. Projection timing separates distribution accuracy from feasibility
+
+The [scheduling study](experiments/sweep-schedule/README.md) fixed 1,920
+literal sweeps over 64 steps. At 15° cutting steps 46–54 changed the free
+law most among seven equal-sized windows. With both noises, direct SW₁
+to joint was 0.01231 for uniform, 0.00345 for increasing and 0.01946 for
+residual-adaptive allocation. Increasing and adaptive had similar MCV near
+0.00059. Neither passed strict feasibility.
+
+On three fresh 15° pools, spending 10/15/50/380 sweeps on steps
+1–21/22–43/44–63/64 made every attempt feasible before repair. The worst
+direct SW₁ was 0.00579 or less for either sampler. Mean SW₁ to truth was
+0.07306 with both noises and 0.52887 with fixed source. The underlying
+sampler still determines much of the bias. Joint remains cheaper here.
+
+### H. A measured sensitivity curve guides sweep allocation
+
+The [paired perturbation study](experiments/sensitivity/README.md) injected a
+single normal error after each of 64 projections. At 15°, the final free
+coordinates were most sensitive at step 54 with both noises and step 56 with
+fixed source. Weighting by one-sweep errors shifted both peaks to step 53.
+
+On three fresh pools with both noises, a schedule based on sensitivity and
+live residuals reduced mean free SW₁ to joint from 0.005725 for Combined to
+0.001300. Both passed strict feasibility. The change against truth was smaller,
+from 0.071156 to 0.070385. A fixed validation schedule gave 0.001370 to joint
+and 0.070412 to truth at lower sampler cost. These schedules used 380 of the
+1,920 sweeps at the last step. At 10° the online rule missed both criteria.
+
+### I. CIFAR-10 sensitivity shifted later and offline allocation sufficed
+
+The [CIFAR-10 PPR study](experiments/cifar-ppr/README.md) tested a frozen
+CNN on 36 images, two draws each, observing RGB block averages and 75% of
+pixel positions. The measured response peaked at step 61. With 512 sweeps
+including 112 at the final step, online allocation reduced paired tangent
+RMSE to joint from 5.70e-4 for uniform to 3.22e-5. All 72 draws met both
+hard constraints before repair. Missing-pixel PSNR rose just 0.021 dB.
+Offline achieved essentially the same quality. Joint was faster in a warmed
+replay. These are paired reconstruction metrics with no conditional-law
+reference for the real images.
+
+### J. Coupled image measurements require a larger final reserve
+
+In [experiments C and D](experiments/cifar-cd/README.md), the same CNN
+reconstructed 36 new images from two shifted average grids or a blurred
+image and known pixels. Sensitivity peaked at steps 55 and 60 respectively.
+At 512 sweeps adaptive passed both tolerances on 1/72 and 67/72 attempts.
+At 1,024 it passed all attempts and came within 0.001 dB of joint on each
+task. Relative to flat allocation with the same final reserve, tangent
+RMSE fell 77% and 92%. The frozen offline schedule performed similarly.
+Joint took 1.20–1.22 seconds per 24 draws versus 1.50 seconds for adaptive,
+before its separate calibration cost.
+
+There are currently 61 passing software/numerical tests covering the implementation.
 
 ## 4. What are possible future steps?
 
@@ -240,6 +329,12 @@ hashes, numerical checks and verified commands are retained in:
 - [First 2D Gaussian study](experiments/first-gaussian-study/README.md).
 - [4D fixed-intersection angle study](experiments/4d-angle-study/README.md).
 - [Fresh failure-analysis and repair study](experiments/split-repair/README.md).
+- [CIFAR-10 C and D](experiments/cifar-cd/README.md).
+- [CIFAR-10 reconstruction protocol](experiments/cifar-ppr/protocol.md).
+- [Sensitivity curves and allocation](experiments/sensitivity/README.md).
+- [Fixed-budget sweep scheduling](experiments/sweep-schedule/README.md).
+- [Angle and sweep budgets](experiments/angle-budget/README.md).
+- [Source refresh and endpoint uncertainty](experiments/renoise/README.md).
 - [Mathematical derivation and related-method overlap](experiments/split-repair/analysis.md).
 - [Chronological technical record](archive/REPORT.md) and [scope/selection decisions](development/DECISIONS.md).
 
